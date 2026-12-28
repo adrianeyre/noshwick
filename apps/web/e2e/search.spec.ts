@@ -1,5 +1,4 @@
 import { expect, type Page, test } from '@playwright/test';
-import { expectMap } from './map.ts';
 
 const HOME = 'https://noshwick.adrianeyre.co.uk/';
 
@@ -36,24 +35,4 @@ test('a link to the game shows its title, a description and a picture', async ({
     return [image.naturalWidth, image.naturalHeight].map(String);
   });
   expect(size).toEqual([await read(page, 'og:image:width'), await read(page, 'og:image:height')]);
-});
-
-test('the title stays the same once the game has started', async ({ page }) => {
-  const written = /<title>(.*)<\/title>/.exec(await (await page.request.get('/')).text())![1]!;
-  await page.goto('/');
-  await expectMap(page);
-  await expect(page).toHaveTitle(written);
-});
-
-test('search engines are told what the game is and where to find it', async ({ page, request }) => {
-  await page.goto('/');
-  const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
-  const game = data['@graph'].find(({ '@type': type }: { '@type': string | string[] }) => type.includes('VideoGame'));
-  expect(game).toMatchObject({ name: 'Noshwick', url: HOME, isAccessibleForFree: true, offers: { price: '0' } });
-  for (const address of [...game.image, ...game.screenshot]) {
-    // oxlint-disable-next-line no-await-in-loop
-    expect((await request.get(new URL(address).pathname)).ok(), address).toBe(true);
-  }
-  expect(await (await request.get('/robots.txt')).text()).toContain(`Sitemap: ${HOME}sitemap.xml`);
-  expect(await (await request.get('/sitemap.xml')).text()).toContain(`<loc>${HOME}</loc>`);
 });

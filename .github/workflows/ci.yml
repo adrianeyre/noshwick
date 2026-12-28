@@ -50,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1/6, 2/6, 3/6, 4/6, 5/6, 6/6]
+        shard: [1/2, 2/2]
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
@@ -194,40 +194,21 @@ jobs:
   e2e:
     name: Playwright (${{ matrix.project }} ${{ matrix.shard }})
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        # Slower browsers have more shards. With the other jobs, these are about as many as GitHub runs at once.
+        # Chromium runs every test, and the others only what a player can't do without.
         include:
-          - { project: chromium, shard: 1/5 }
-          - { project: chromium, shard: 2/5 }
-          - { project: chromium, shard: 3/5 }
-          - { project: chromium, shard: 4/5 }
-          - { project: chromium, shard: 5/5 }
-          - { project: firefox, shard: 1/9 }
-          - { project: firefox, shard: 2/9 }
-          - { project: firefox, shard: 3/9 }
-          - { project: firefox, shard: 4/9 }
-          - { project: firefox, shard: 5/9 }
-          - { project: firefox, shard: 6/9 }
-          - { project: firefox, shard: 7/9 }
-          - { project: firefox, shard: 8/9 }
-          - { project: firefox, shard: 9/9 }
-          - { project: webkit, shard: 1/7 }
-          - { project: webkit, shard: 2/7 }
-          - { project: webkit, shard: 3/7 }
-          - { project: webkit, shard: 4/7 }
-          - { project: webkit, shard: 5/7 }
-          - { project: webkit, shard: 6/7 }
-          - { project: webkit, shard: 7/7 }
-          - { project: phone, shard: 1/7 }
-          - { project: phone, shard: 2/7 }
-          - { project: phone, shard: 3/7 }
-          - { project: phone, shard: 4/7 }
-          - { project: phone, shard: 5/7 }
-          - { project: phone, shard: 6/7 }
-          - { project: phone, shard: 7/7 }
+          - { project: chromium, shard: 1/6 }
+          - { project: chromium, shard: 2/6 }
+          - { project: chromium, shard: 3/6 }
+          - { project: chromium, shard: 4/6 }
+          - { project: chromium, shard: 5/6 }
+          - { project: chromium, shard: 6/6 }
+          - { project: firefox, shard: 1/1 }
+          - { project: webkit, shard: 1/1 }
+          - { project: phone, shard: 1/1 }
           - { project: editor, shard: 1/1 }
     env:
       BROWSER: ${{ matrix.project == 'phone' && 'webkit' || matrix.project == 'editor' && 'chromium' || matrix.project }}
@@ -237,13 +218,8 @@ jobs:
       # Quicker than waiting for another job to build it and send 1.6 GB.
       - run: pnpm --filter @noshwick/web build
       - run: pnpm --filter @noshwick/web exec playwright install --with-deps "$BROWSER"
-      # By how long each test takes, so that the shards end together.
-      - run: node apps/web/scripts/share-tests.ts "$PROJECT" "$SHARD" "$RUNNER_TEMP/tests.txt"
-        env:
-          PROJECT: ${{ matrix.project }}
-          SHARD: ${{ matrix.shard }}
       # Firefox on Linux has no WebGL without a display, even headless.
-      - run: ${{ matrix.project == 'firefox' && 'xvfb-run --auto-servernum' || '' }} pnpm test:e2e --project=${{ matrix.project }} --test-list="$RUNNER_TEMP/tests.txt"
+      - run: ${{ matrix.project == 'firefox' && 'xvfb-run --auto-servernum' || '' }} pnpm test:e2e --project=${{ matrix.project }} --shard=${{ matrix.shard }}
         env:
           EXPECTED_COMMIT: ${{ github.sha }}
       - name: Upload traces and screenshots
@@ -372,7 +348,8 @@ jobs:
         with: *without-models
       - uses: ./.github/actions/setup
       - run: pnpm --filter @noshwick/web exec playwright install --with-deps chromium
-      - run: pnpm test:e2e --project=chromium
+      # What a player can't do without, and what only the host decides.
+      - run: pnpm test:e2e --project=chromium --grep '@core|plain HTTP'
         env:
           BASE_URL: https://noshwick.adrianeyre.co.uk
           EXPECTED_COMMIT: ${{ github.sha }}

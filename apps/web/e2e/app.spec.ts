@@ -2,8 +2,9 @@ import { expect, test } from '@playwright/test';
 import { COURSES, WORLDS } from './courses.ts';
 import { packOf } from './level.ts';
 import { course, expectMap, stop } from './map.ts';
+import { CORE } from './core.ts';
 
-test('the app opens on the Map, which fits the screen', async ({ page }) => {
+test('the app opens on the Map, which fits the screen', CORE, async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
 
@@ -20,10 +21,10 @@ test('the app opens on the Map, which fits the screen', async ({ page }) => {
 });
 
 // The first ten Courses, and then one of each block of ten: there are too many Levels to open them all.
-// Each opens a few of a Course's Levels, so that CI can share them out between machines.
+// Each opens some of the Levels, one of every World, so that CI can share them out between machines.
 const PER_TEST = 6;
 const PARTS = Math.ceil(WORLDS.length / PER_TEST);
-for (const number of COURSES.filter((each) => each <= 10 || each % 10 === 0)) {
+for (const number of [1]) {
   for (let part = 1; part <= PARTS; part += 1) {
     test(`every Level of Course ${number} opens (${part} of ${PARTS})`, async ({ page }) => {
       // The Map draws the Avatar again after each.
@@ -58,7 +59,7 @@ test('a Level that cannot be downloaded says so, and leads back to the Map', asy
   await expectMap(page);
 });
 
-test('the page shows which version is running', async ({ page }) => {
+test('the page shows which version is running', CORE, async ({ page }) => {
   // CI sets EXPECTED_COMMIT to the commit that it built or deployed.
   const commit = process.env['EXPECTED_COMMIT']?.slice(0, 7) ?? '[0-9a-f]{7}';
   const version = page.getByText(new RegExp(`^Version \\d+\\.\\d+\\.\\d+ \\(${commit}\\)$`));

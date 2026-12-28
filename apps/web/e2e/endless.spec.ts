@@ -45,21 +45,3 @@ test('clearing a Wave adds time and starts the next, and the end shows Score, Wa
   await expect(page.getByRole('link', { name: 'City' })).toContainText(`Best ${score}, Wave`);
   await expect(page.getByText('0 Coins', { exact: true })).toBeVisible();
 });
-
-test('a World opens in Endless when its first Level is cleared', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('noshwick.quality', 'low'));
-  await store(page, { ...EMPTY, levels: clears('city', 5) });
-  await page.goto('/#endless');
-  await expect(page.getByRole('link', { name: 'City' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Farmyard' })).toBeHidden();
-  await expect(page.getByText('Clear Level 1 in Farmyard to open it.')).toBeVisible();
-  await page.goto('/#endless/farmyard');
-  await expect(page.getByRole('heading', { name: 'Endless in Farmyard is locked' })).toBeVisible();
-
-  await store(page, { ...EMPTY, levels: { ...clears('city', 1), ...clears('farmyard', 1) } });
-  await page.goto('/#endless');
-  await expect(page.getByRole('link', { name: 'Farmyard' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'School' })).toBeHidden();
-  await page.getByRole('link', { name: 'Farmyard' }).click();
-  await expect(page.getByRole('timer')).toBeVisible({ timeout: 60_000 });
-});

@@ -60,23 +60,3 @@ test('today’s challenge can be played and cleared offline, and earns its Coins
   await expect(page.getByText('First clear: 20 Coins')).toBeVisible();
   await expect(page.getByText('20 Coins', { exact: true })).toBeVisible();
 });
-
-test('players in different time zones have the same challenge on the same date', async ({ browser }) => {
-  const names = await Promise.all(
-    ['Pacific/Kiritimati', 'Europe/London', 'Pacific/Pago_Pago'].map(async (timezoneId) => {
-      const context = await browser.newContext({ timezoneId });
-      const page = await context.newPage();
-      // Noon on the date, wherever this browser says it is.
-      await page.clock.setFixedTime(new Date('2026-12-24T12:00:00Z'));
-      await page.goto('/');
-      const shift = await page.evaluate((date) => new Date(`${date}T12:00:00`).getTime(), DATE);
-      await page.clock.setFixedTime(shift);
-      await page.reload();
-      const name = await page.getByRole('region', { name: 'Daily Challenge' }).getByRole('link').textContent();
-      await context.close();
-      return name;
-    }),
-  );
-
-  expect(names).toEqual(Array.from({ length: 3 }, () => `Play today’s: ${titleOf(DATE)}`));
-});

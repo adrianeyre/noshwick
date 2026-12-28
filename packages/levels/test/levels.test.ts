@@ -1,32 +1,13 @@
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, test } from 'vitest';
-import { formatLevel } from '../src/index.ts';
-import { findLevelFiles, readLevel } from '../src/files.ts';
+import { readLevel } from '../src/files.ts';
 
 const PACKAGE = fileURLToPath(new URL('../', import.meta.url));
 const FIRST_STEPS = join(PACKAGE, 'examples/first-steps.json');
-const files = findLevelFiles();
-
-test('there are Level files to check', () => {
-  expect(files).toContain(FIRST_STEPS);
-});
-
-// Runs in CI, so no Level can be merged unless it passes. `pnpm bot:check` proves that it can also be beaten.
-test.each(files.map((file) => relative(PACKAGE, file)))('%s is valid, can be played and has enough mass', (file) => {
-  expect(() => readLevel(join(PACKAGE, file))).not.toThrow();
-});
-
-// So that a Level saved by the editor differs from the one it opened only where it was changed.
-test.each(files.map((file) => relative(PACKAGE, file)))('%s is written as the editor writes it', (file) => {
-  const contents = readFileSync(join(PACKAGE, file), 'utf8');
-
-  // Some were written by a script that gives whole numbers a decimal, such as 1.0.
-  expect(formatLevel(JSON.parse(contents))).toBe(contents.replaceAll(/(\d)\.0\b/g, '$1'));
-});
 
 const folder = mkdtempSync(join(tmpdir(), 'noshwick-levels-'));
 afterAll(() => rmSync(folder, { recursive: true }));

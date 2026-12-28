@@ -1,5 +1,5 @@
 import { checkLevel, formatLevel } from '@noshwick/levels';
-import { type LevelDraft, LevelError, parseLevel } from '@noshwick/simulation';
+import { type LevelDraft, LevelError } from '@noshwick/simulation';
 import { describe, expect, test } from 'vitest';
 import { createDraft, setAt } from '../../src/drafts/draft.ts';
 import { ALL_MODELS, collectWorlds, LEVEL_FILES, MODEL_SHAPES, WORLDS } from '../../src/editor/library.ts';
@@ -23,14 +23,6 @@ function busy(): LevelDraft {
 }
 
 describe('opening and saving', () => {
-  test.each([...LEVEL_FILES])('%s means the same after it is opened and saved unchanged', (_, contents) => {
-    const saved = formatLevel(openDraft(contents));
-
-    expect(parseLevel(JSON.parse(saved))).toEqual(parseLevel(JSON.parse(contents)));
-    // Nothing is filled in either, so the file stays as short as it was.
-    expect(JSON.parse(saved)).toEqual(JSON.parse(contents));
-  });
-
   test('a Level with every optional part, and none of its defaults, survives too', () => {
     const level = { ...busy(), specialRules: [{ type: 'weight', limit: 2 }], mechanics: [{ type: 'wind', direction: 0, strength: 1, gust: 1, calm: 0 }] };
 

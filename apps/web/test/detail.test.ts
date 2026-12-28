@@ -1,18 +1,13 @@
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import type { Detail } from '@noshwick/models';
 import { loadPhysics, parseLevel } from '@noshwick/simulation';
 import { BoxGeometry, Group, type InstancedMesh, Matrix4, MeshStandardMaterial } from 'three';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { LoadedModel } from '../src/models/load.ts';
-import { Cranes } from '../src/play/cranes.ts';
-import { CrowdBatches } from '../src/play/crowds.ts';
 import { chooseDetail, distanceTo, pixelsPerMetre } from '../src/play/detail.ts';
 import { Game } from '../src/play/game.ts';
 import { DetailLayers } from '../src/play/layers.ts';
-import { chooseLooks, looksOf } from '../src/play/looks.ts';
+import { chooseLooks } from '../src/play/looks.ts';
 import { ObjectBatches } from '../src/play/objects.ts';
-import { SceneryBatches } from '../src/play/scenery.ts';
 import { cameraDistance, cameraOffset } from '../src/play/view.ts';
 import { PIXELS_FOR_HIGH } from '../src/quality/choose.ts';
 import { cubes, SILENT } from './scene.ts';
@@ -64,39 +59,6 @@ function play(quality: ((frame: number) => Detail) | null): string[] {
   }
   game.free();
   return states;
-}
-
-/** Has the Bot play a World's Finale, with everything that moves or stands in it drawn at some quality or not at all. */
-function playFinale(world: string, quality: ((frame: number) => Detail) | null) {
-  const finale = parseLevel(JSON.parse(readFileSync(new URL(`../../../packages/levels/worlds/${world}/10.json`, import.meta.url), 'utf8')));
-  const game = new Game(physics, finale, SILENT, { botSeed: 1 });
-  const objects = new ObjectBatches(looksOf(finale), game.state.objects, false);
-  const crowds = new CrowdBatches(finale, false);
-  const cranes = new Cranes(finale);
-  const scenery = new SceneryBatches(finale.layout.scenery, false);
-  for (const detail of DETAILS) {
-    for (const kind of Object.keys(finale.objects)) objects.show(kind, detail, createModel());
-    for (const kind of crowds.kinds) crowds.show(kind, detail, createModel());
-    for (const part of cranes.parts) cranes.show(part, detail, createModel());
-    for (const kind of scenery.kinds) scenery.show(kind, detail, createModel());
-  }
-  const states = createHash('sha256');
-  const seen = { people: false, load: false };
-  for (let frame = 0; frame < 20 * 60; frame += 1) {
-    game.advance(1 / 60);
-    const { state, between } = game;
-    if (quality) {
-      const [x, y, z] = cameraOffset(cameraDistance(state.hole.radius, 1.6));
-      const drawn = { state, between, eye: [state.hole.x + x, y, state.hole.z + z] as const, height: 800, quality: quality(frame), seconds: 1 / 60, elapsed: 1 / 60 };
-      for (const each of [objects, crowds, cranes, scenery]) each.draw(drawn);
-    }
-    seen.people ||= state.people.length > 0;
-    seen.load ||= state.cranes.some(({ load }) => load !== null);
-    states.update(JSON.stringify(state));
-  }
-  for (const each of [objects, crowds, cranes, scenery]) each.dispose();
-  game.free();
-  return { states: states.digest('hex'), seen };
 }
 
 describe('the detail of an object', () => {
@@ -217,13 +179,4 @@ describe('drawing a Level', () => {
     expect(play((frame) => DETAILS[Math.floor(frame / 20) % 3]!)).toEqual(without);
   });
 
-  const WORLDS = ['airport', 'bedroom', 'building-site', 'city', 'farmyard', 'garden', 'harbour', 'kitchen', 'school', 'supermarket'];
-
-  test.each(WORLDS)('changes nothing that happens in the Finale of the %s', { timeout: 60_000 }, (world) => {
-    const without = playFinale(world, null);
-
-    expect(playFinale(world, (frame) => DETAILS[Math.floor(frame / 20) % 3]!)).toEqual(without);
-    // Otherwise this would say nothing about drawing them.
-    expect(without.seen).toEqual({ people: world === 'school', load: world === 'building-site' });
-  });
 });

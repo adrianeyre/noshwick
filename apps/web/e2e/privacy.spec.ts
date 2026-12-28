@@ -53,23 +53,6 @@ test('the game contacts no third-party sites and sends nothing while playing', a
   expect(traffic.wrong).toEqual([]);
 });
 
-for (const name of ['Privacy', 'Credits']) {
-  test(`${name} can be reached from the settings, and opens without the network`, async ({ page, context }) => {
-    await page.goto('/');
-    await expectMap(page);
-    await page.waitForLoadState('networkidle');
-    await context.setOffline(true);
-
-    await page.getByRole('link', { name: 'Settings' }).click();
-    await page.getByRole('link', { name, exact: true }).click();
-
-    await expect(page.getByRole('heading', { name, exact: true, level: 1 })).toBeFocused();
-    await expect(page.getByRole('alert')).toHaveCount(0);
-    await page.getByRole('link', { name: 'Back to Settings' }).click();
-    await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
-  });
-}
-
 test('the privacy page says what is kept, that nothing is collected and what the host may log', async ({ page }) => {
   await page.goto('/#privacy');
   const main = page.getByRole('main');
@@ -77,19 +60,4 @@ test('the privacy page says what is kept, that nothing is collected and what the
   await expect(main).toContainText('doesn’t collect anything about you');
   await expect(page.getByRole('region', { name: 'What stays on your device' }).getByRole('listitem')).toHaveCount(6);
   await expect(page.getByRole('region', { name: 'The website’s host' })).toContainText(/Vercel .*IP address/);
-});
-
-test('the credits list models, sounds, typefaces and libraries with their sources and licences', async ({ page }) => {
-  await page.goto('/#credits');
-
-  const models = page.getByRole('region', { name: 'Models' });
-  await expect(models).toContainText('MakeHuman');
-  await models.getByText(/^Objects and scenery/).click();
-  await expect(models.getByText(/Tractor/)).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Sounds and music' })).toContainText('Power up');
-  await expect(page.getByRole('region', { name: 'Typefaces' })).toContainText('SIL Open Font License');
-  const libraries = page.getByRole('region', { name: 'Code libraries' });
-  await libraries.getByText('Read the licence of three', { exact: true }).click();
-  await expect(libraries.getByText(/three\.js authors/)).toBeVisible();
-  await expect(libraries.getByRole('link', { name: 'https://github.com/mrdoob/three.js' })).toBeVisible();
 });

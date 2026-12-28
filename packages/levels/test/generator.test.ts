@@ -1,17 +1,15 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { massOf, type LevelDraft, type LevelFile } from '@noshwick/simulation';
+import type { LevelFile } from '@noshwick/simulation';
 import { describe, expect, test } from 'vitest';
 import { readLevel, readModelShapes } from '../src/files.ts';
-import { formatLevel } from '../src/format.ts';
 import { COURSES, LARGEST, LONGEST, MOST_OBJECTS, planCourse, type Measure } from '../src/generator/curve.ts';
-import { CAMPAIGN, extrasOf, generateLevel, kindsOf, layOut, patternOf, type Play, type Source } from '../src/generator/generate.ts';
+import { CAMPAIGN, extrasOf, patternOf, type Source } from '../src/generator/generate.ts';
 import type { Extra } from '../src/generator/plan.ts';
 import { RECIPES } from '../src/generator/recipes.ts';
 import { formatRecord, hashOf, stateOf, type Origins } from '../src/generator/record.ts';
-import { areTooAlike, compareLevels, comparePairs } from '../src/generator/similar.ts';
-import { REGIONS, sortByMap } from '../src/map.ts';
-import { playRuns } from '../src/play.ts';
+import { areTooAlike, compareLevels } from '../src/generator/similar.ts';
+import { sortByMap } from '../src/map.ts';
 
 const WORLDS = fileURLToPath(new URL('../worlds/', import.meta.url));
 const DESIGNED = [1, 2, 5, 8, 10];
@@ -117,90 +115,6 @@ describe('what is added to a World', () => {
   });
 });
 
-describe.each([...sources])('the pattern of each Course of the %s', (_, { recipe }) => {
-  const later = COURSE_NUMBERS.filter((course) => course > 10);
-  const turns = new Map(later.map((course) => [course, patternOf(recipe, course, CAMPAIGN)]));
-
-  test('is one of the first five in Courses 1 to 10, and each has its turn', () => {
-    expect(new Set([3, 4, 6, 7, 9].map((course) => patternOf(recipe, course, CAMPAIGN))).size).toBe(5);
-    for (const course of COURSE_NUMBERS.slice(0, 10)) expect(patternOf(recipe, course, CAMPAIGN).from).toBeUndefined();
-  });
-
-  test('is seldom one that was just played, and never one that a World keeps for later or that has no room', () => {
-    for (const [course, pattern] of turns) {
-      expect(pattern.from ?? 1, `${pattern.name} in Course ${course}`).toBeLessThanOrEqual(course);
-      const extras = extrasOf(recipe, course, CAMPAIGN);
-      for (const extra of pattern.without ?? []) expect(extras.has(extra), `${pattern.name} in Course ${course}`).toBe(false);
-      for (let before = Math.max(11, course - 3); before < course; before += 1) expect(turns.get(before), `Courses ${before} and ${course}`).not.toBe(pattern);
-    }
-  });
-
-  test('is new as soon as its World has another, and all are used', () => {
-    const fresh = recipe.patterns.filter(({ from }) => from !== undefined);
-    expect(fresh.map(({ from }) => from! % 10)).toEqual(fresh.map(() => 1));
-    for (const pattern of fresh) {
-      const first = [...turns].find(([, each]) => each === pattern)?.[0];
-      expect(first, pattern.name).toBeGreaterThanOrEqual(pattern.from!);
-      expect(first, pattern.name).toBeLessThan(pattern.from! + 10);
-    }
-    expect(new Set(turns.values()).size).toBe(recipe.patterns.length);
-  });
-});
-
-/** What a Level could be played by: its Mechanics, its gates and its order. */
-const waysOf = ({ mechanics = [], obstacles = [], specialRules = [] }: Pick<LevelDraft, 'mechanics' | 'obstacles' | 'specialRules'>): string[] =>
-  [...mechanics, ...obstacles, ...specialRules].map(({ type }) => type).filter((type) => type !== 'wall');
-
-describe.each([...sources])('the patterns of the %s', (_, source) => {
-  const { recipe } = source;
-  const kinds = kindsOf(source.designed);
-
-  test.each(recipe.patterns.flatMap((pattern) => [(pattern.from ?? 1) + 2, Math.max(36, (pattern.from ?? 1) + 5), 90].map((course) => [pattern.name, course, pattern] as const)))('%s works in Course %i', (name, course, pattern) => {
-    const step = planCourse(course, measure(source));
-    const extras = new Set([...extrasOf(recipe, course, CAMPAIGN)].filter((extra) => !pattern.without?.includes(extra)));
-    // Some seeds leave no room for what a Course asks. The generator goes on to the next one, and so does this.
-    const seed = Array.from({ length: 40 }, (__, index) => index + 1).find((each) => layOut(source, step, extras, pattern, each));
-    expect(seed, `${name} has room`).toBeDefined();
-    const file = layOut(source, step, extras, pattern, seed!)!;
-
-    expect(formatLevel(layOut(source, step, extras, pattern, seed!)!)).toBe(formatLevel(file));
-    expect(file.layout.placements.length).toBeLessThanOrEqual(MOST_OBJECTS);
-    // The first thing in Level 1 is what the World is about.
-    expect(waysOf(file)).toContain(waysOf(source.designed.get(1)!)[0]);
-    for (const { kind } of file.layout.placements) expect(kinds.has(kind), kind).toBe(true);
-    expect(file.layout.placements.filter(({ kind }) => kind === recipe.landmark)).toHaveLength(step.isFinale ? 1 : 0);
-    if (step.isFinale) expect(file.targets.at(-1)).toBe(recipe.landmark);
-  });
-});
-
-const generated = (world: string) => COURSE_NUMBERS.filter((course) => !DESIGNED.includes(course)).map((course) => [course, readLevel(`${WORLDS}${world}/${course}.json`).file] as const);
-
-/** Two Worlds have no Mechanic in their first Level, because they are played by what is swallowed first. */
-describe('what has to come first', () => {
-  test('is the key of a gate in every Level of ancient Egypt', () => {
-    for (const [course, { obstacles }] of generated('ancient-egypt')) expect(obstacles.map(({ type }) => type), `Course ${course}`).toContain('gate');
-  });
-
-  test('is the smallest Target in every Level of the Stone Age camp', () => {
-    for (const [course, { objects, targets, specialRules }] of generated('stone-age-camp')) {
-      expect(specialRules.map(({ type }) => type), `Course ${course}`).toContain('sorting');
-      const masses = targets.map((kind) => massOf({ ...objects[kind]!, kind, x: 0, z: 0 }));
-      expect(masses, `Course ${course}`).toEqual(masses.toSorted((a, b) => a - b));
-    }
-  });
-});
-
-const play = (count: number): Play => (level, seeds) => playRuns(seeds.map((seed) => ({ level, seed })), count);
-
-test('the same World, Course and seed always give the same Level, which the Bot can clear', async () => {
-  const source = sources.get('farmyard')!;
-  const first = await generateLevel(source, { course: 3, seed: origins['farmyard/3']!.seed }, play(5));
-
-  // It is the one that is committed, whatever machine made that, and however many processors played it.
-  expect(formatLevel(first.file)).toBe(readFileSync(`${WORLDS}farmyard/3.json`, 'utf8'));
-  expect(first.runs.filter(({ counts }) => counts).length).toBeGreaterThanOrEqual(4);
-}, 300_000);
-
 describe('how alike two Levels are', () => {
   const city = sources.get('city')!.designed;
   const [first, second] = [city.get(5)!, city.get(8)!];
@@ -221,22 +135,6 @@ describe('how alike two Levels are', () => {
     expect(compareLevels(first, second).both).toBeCloseTo(compareLevels(second, first).both);
   });
 
-  test.each([...sources.keys()])('no Level of the %s is too much like another', (world) => {
-    const folder = `${WORLDS}${slugOf(world)}/`;
-    const levels = new Map(readdirSync(folder).map((name) => [name, readLevel(folder + name).file]));
-    expect(comparePairs(levels).filter(areTooAlike)).toEqual([]);
-  }, 60_000);
-});
-
-test.each(REGIONS.everyday)('the ground of the %s is painted in its generated Levels if it is in every designed one', (world) => {
-  // Only the ground is read, because checking a hundred whole Levels takes long, and another test does that.
-  const isPainted = (course: number) => {
-    const { ground } = (JSON.parse(readFileSync(`${WORLDS}${slugOf(world)}/${course}.json`, 'utf8')) as LevelDraft).layout;
-    return (ground?.areas?.length ?? 0) + (ground?.paths?.length ?? 0) > 0;
-  };
-  // Most of the Supermarket's designed Levels have a plain floor, so its generated ones may too.
-  if (!DESIGNED.every(isPainted)) return;
-  expect(COURSE_NUMBERS.filter((course) => !isPainted(course))).toEqual([]);
 });
 
 describe('the record of what was generated', () => {

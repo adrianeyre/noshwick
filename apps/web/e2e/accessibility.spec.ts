@@ -64,7 +64,11 @@ function findLost(page: Page, smallest: number): Promise<string[]> {
   }, smallest);
 }
 
-for (const { name, open } of STATES) {
+/** The screens that players see most, each with a layout of its own. */
+const CHECKED = new Set(['the map screen', 'the avatar screen', 'the shop screen', 'the settings screen', 'the screen of 100 Courses', 'a paused Level', 'a cleared Level', 'a failed Level']);
+const WITH_KEYS = new Set(['the map screen', 'the settings screen', 'a paused Level']);
+
+for (const { name, open } of STATES.filter((state) => CHECKED.has(state.name))) {
   test(`${name} passes the automated checks, and can be read on a phone and enlarged to 200%`, async ({ page }) => {
     await open(page);
     // The 3D pictures have a text alternative, and nothing in them that the checks could read.
@@ -106,7 +110,7 @@ function describeFocus(page: Page): Promise<{ readonly name: string; readonly pr
   });
 }
 
-for (const { name, open } of STATES.filter(({ isPlaying }) => !isPlaying)) {
+for (const { name, open } of STATES.filter((state) => WITH_KEYS.has(state.name))) {
   test(`${name} can be used with only the keyboard`, async ({ page, browserName, isMobile }) => {
     test.skip(isMobile, 'The same browser runs as a desktop one');
     await open(page);

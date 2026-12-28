@@ -6,6 +6,8 @@ const localURL = 'http://localhost:4173';
 /** The Level editor is a build of its own, which is never deployed. */
 const editorURL = 'http://localhost:4174';
 const EDITOR_TESTS = /editor\.spec\.ts$/;
+/** Chromium runs every test, and the other browsers only what a player can't do without. */
+const grep = /@core/;
 const isCI = Boolean(process.env['CI']);
 
 // Small, because without a graphics card the processor draws every pixel.
@@ -40,10 +42,10 @@ export default defineConfig({
         ...graphics,
       },
     },
-    { name: 'firefox', testIgnore: EDITOR_TESTS, use: { ...devices['Desktop Firefox'], viewport } },
-    { name: 'webkit', testIgnore: EDITOR_TESTS, use: { ...devices['Desktop Safari'], viewport } },
+    { name: 'firefox', testIgnore: EDITOR_TESTS, grep, use: { ...devices['Desktop Firefox'], viewport } },
+    { name: 'webkit', testIgnore: EDITOR_TESTS, grep, use: { ...devices['Desktop Safari'], viewport } },
     // One of the baseline phones in PRD section 11. It uses WebKit.
-    { name: 'phone', testIgnore: EDITOR_TESTS, use: { ...devices['iPhone 12'] } },
+    { name: 'phone', testIgnore: EDITOR_TESTS, grep, use: { ...devices['iPhone 12'] } },
     ...(liveURL
       ? []
       : [

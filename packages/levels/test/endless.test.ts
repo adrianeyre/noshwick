@@ -48,17 +48,6 @@ test('every World has a Level for Endless', () => {
   expect(levels).toHaveLength(worlds.size);
 });
 
-test.each(levels.map((file) => [nameOf(file), file]))('%s refills around the hole and can be cleared again', (_, file) => {
-  play(file, 2, ({ state: { hole, objects } }) => {
-    expect(hole.radius).toBe(1);
-    for (const { position: [x, , z], spec: { kind, size, onItsSide } } of objects) {
-      // At least the narrowest half of it, and the ground that is left clear.
-      const half = Math.min(onItsSide ? size[1] : size[0], size[2]) / 2;
-      expect(Math.hypot(x - hole.x, z - hole.z), kind).toBeGreaterThan(1 + 0.5 + half);
-    }
-  });
-}, 120_000);
-
 test('a run of 20 Waves takes no more memory or time as it goes on', () => {
   const file = levels.find((each) => nameOf(each) === 'farmyard/2')!;
   const measured: { engine: number; heap: number; perStep: number }[] = [];

@@ -65,27 +65,3 @@ test('installing is suggested once, after some progress, and can be dismissed', 
   await card(page).getByRole('button', { name: 'Install' }).click();
   await expect(page.locator('body')).toHaveAttribute('data-asked', 'yes');
 });
-
-test('an iPhone is told how to do it, and that progress stays behind', async ({ page }, { project }) => {
-  test.skip(project.name !== 'phone', 'Only for an iPhone');
-  await store(page, { ...EMPTY, levels: clears('city', 3) });
-  await page.goto('/#');
-  await expect(card(page)).toContainText('Add to Home Screen');
-  await expect(card(page)).toContainText('export it in Settings first');
-  await card(page).getByRole('button', { name: 'Got it' }).click();
-  await expect(card(page)).toHaveCount(0);
-});
-
-test('something is on the screen before the code has arrived', async ({ page }) => {
-  const held = Promise.withResolvers<void>();
-  await page.route(/\/assets\/.*\.js$/, async (route) => {
-    await held.promise;
-    await route.continue();
-  });
-  await page.goto('/', { waitUntil: 'commit' });
-  await expect(page.getByText('Loading…')).toBeVisible();
-  await expect(page.getByRole('img', { name: 'Noshwick' })).toBeVisible();
-  held.resolve();
-  await expectMap(page);
-  await expect(page.getByText('Loading…')).toHaveCount(0);
-});

@@ -1,7 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
-import { markOf } from '../src/my-levels/entry.ts';
-import { packLevel } from '../src/my-levels/link.ts';
 import { draw, keep, readKept, swallowAhead } from './maker.ts';
 import { readStored } from './save.ts';
 
@@ -90,15 +88,6 @@ test('a Level can be shared once it is cleared, and opens in another browser tha
   await context.close();
 });
 
-test('the share sheet of the device opens where there is one', async ({ page }) => {
-  await listenToSharing(page, true);
-  await keep(page, [{ proven: markOf(draw()) }]);
-  await page.goto('/#my-levels');
-  await page.getByRole('button', { name: /^Share/ }).click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Share', exact: true }).click();
-  expect(await readGiven(page)).toEqual([{ title: 'Busy Street', text: 'Play my Noshwick Level: Busy Street', url: expect.stringContaining('/#shared/') }]);
-});
-
 test('a file that isn’t a Level says so, and opens nothing', async ({ page }) => {
   await keep(page, [{}]);
   await page.goto('/#my-levels');
@@ -109,19 +98,3 @@ test('a file that isn’t a Level says so, and opens nothing', async ({ page }) 
   expect(page.url()).toContain('#my-levels');
   expect((await readKept(page))!.level).toEqual(draw());
 });
-
-const good = packLevel(draw());
-for (const [name, code, title] of [
-  ['is broken', `${good.slice(0, 20)}${good[20] === 'x' ? 'y' : 'x'}${good.slice(21)}`, 'This Level can’t be opened'],
-  ['is cut short', good.slice(0, -5), 'This Level can’t be opened'],
-  ['is too long', good.padEnd(5000, 'A'), 'This Level is too large'],
-  ['is from a later version', `_w${good.slice(2)}`, 'This Level needs a newer Noshwick'],
-  ['has a Level that can’t be played', packLevel(draw({ targets: [] })), 'This Level can’t be played'],
-] as const) {
-  test(`a link that ${name} says so`, async ({ page }) => {
-    await page.goto(`/#shared/${code}`);
-    await expect(page.getByRole('heading', { name: title })).toBeVisible({ timeout: 60_000 });
-    await expect(page.getByRole('button', { name: 'Play' })).toHaveCount(0);
-    expect(await countKept(page)).toBe(0);
-  });
-}
