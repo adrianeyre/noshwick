@@ -1,0 +1,685 @@
+/* The pictures of the game that the pages have (Picture.tsx). The kit's own rules are in a layer, so these come before them. */
+
+.stage-picture {
+  position: relative;
+  overflow: hidden;
+}
+
+.stage-picture .ss-stage {
+  --ss-font: Figtree, system-ui, sans-serif;
+  --ss-accent: var(--brand);
+
+  overflow: hidden;
+  color: var(--ink);
+  background: none;
+}
+
+.st-ground {
+  background: linear-gradient(#e7f4e2, #cfe8c6);
+}
+
+/* Words in a picture grow and don't fade, because halfway they would be too faint to read. */
+
+/* The hole and what goes into it. */
+
+.st-hole {
+  position: absolute;
+  max-width: none;
+  transform-origin: 186px 144px;
+  transition: scale 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.st-thing {
+  position: absolute;
+  display: block;
+}
+
+.st-thing > img {
+  position: absolute;
+  left: 50%;
+  max-width: none;
+  object-fit: contain;
+  object-position: 50% 100%;
+  transform-origin: 50% 100%;
+  translate: -50% 0;
+}
+
+.st-thing > i {
+  position: absolute;
+  left: 50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(12 44 36 / 34%), transparent);
+  translate: -50% 0;
+}
+
+/* From the moment that it goes down, the nearer edge of the mouth cuts it off. */
+.st-thing[data-sunk] {
+  overflow: hidden;
+  border-radius: 0 0 50% 50% / 0 0 var(--low) var(--low);
+}
+
+.st-thing[data-sunk] > img {
+  translate: -50% var(--down);
+  transition: translate 0.55s cubic-bezier(0.5, 0, 0.8, 0.5) var(--delay);
+}
+
+.st-thing[data-sunk] > i {
+  opacity: 0;
+  transition: opacity 0.15s var(--delay);
+}
+
+.st-star {
+  width: 1em;
+  fill: #d5dfd8;
+  stroke: var(--ink);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.st-star[data-earned] {
+  fill: var(--mustard);
+}
+
+.st-tick {
+  width: 1em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The Map's own picture. */
+
+.hero-stage {
+  position: relative;
+  min-width: 0;
+}
+
+.st-hill,
+.st-row {
+  position: absolute;
+  inset: 0;
+}
+
+.st-hill > i {
+  position: absolute;
+  inset: auto -12% -230px;
+  height: 330px;
+  border-radius: 50%;
+  background: linear-gradient(var(--light), var(--dark) 40%);
+}
+
+.st-prop {
+  position: absolute;
+  max-width: none;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 10px 10px rgb(11 42 34 / 28%));
+}
+
+.st-row {
+  background: linear-gradient(var(--light), var(--dark));
+}
+
+.st-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: conic-gradient(var(--dark) 25%, var(--light) 0 50%, var(--dark) 0 75%, var(--light) 0) 50% 60px / 201px 160px;
+}
+
+.st-hud {
+  position: absolute;
+  inset: 64px 18px auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.st-pause {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent 17px, #fff 0 22px, transparent 0 28px, #fff 0 33px, transparent 0), var(--brand);
+}
+
+.st-time,
+.st-targets > span {
+  border-radius: 26px;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 2px 8px rgb(11 42 34 / 14%);
+}
+
+.st-time {
+  padding: 6px 18px;
+  font-size: 29px;
+  font-variant-numeric: tabular-nums;
+  line-height: 38px;
+}
+
+.st-targets {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.st-targets > span {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: 50px;
+  height: 50px;
+}
+
+.st-targets img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  transition: opacity 0.2s 0.35s;
+}
+
+.st-targets .st-tick {
+  position: absolute;
+  inset: 11px;
+  width: 28px;
+  color: var(--good);
+  scale: 0.4;
+  opacity: 0;
+  transition: scale 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) 0.4s, opacity 0.15s 0.4s;
+}
+
+.st-targets [data-done] img {
+  opacity: 0.28;
+}
+
+.st-targets [data-done] .st-tick {
+  scale: 1;
+  opacity: 1;
+}
+
+.st-cleared {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  border-radius: 34px;
+  font-family: var(--display);
+  color: var(--brand);
+  background: #fff;
+  box-shadow: 0 18px 44px rgb(11 42 34 / 26%);
+  scale: 0;
+  translate: 0 30px;
+  will-change: transform;
+  transition: translate 0.45s cubic-bezier(0.25, 0.8, 0.25, 1), scale 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.st-cleared[data-on] {
+  translate: 0 0;
+  scale: 1;
+}
+
+.st-screen .st-cleared {
+  inset: 236px 34px auto;
+  padding: 28px 0 32px;
+  font-size: 40px;
+}
+
+.st-cleared > div {
+  display: flex;
+  gap: 0.2em;
+}
+
+.st-screen .st-star {
+  width: 82px;
+}
+
+.st-cleared .st-star {
+  scale: 0.3;
+  opacity: 0;
+  transition: scale 0.4s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.15s;
+}
+
+.st-cleared .st-star:nth-child(1) {
+  transition-delay: 0.2s;
+}
+
+.st-cleared .st-star:nth-child(2) {
+  transition-delay: 0.32s;
+}
+
+.st-cleared .st-star:nth-child(3) {
+  transition-delay: 0.44s;
+}
+
+.st-cleared[data-on] .st-star {
+  scale: 1;
+  opacity: 1;
+}
+
+.st-row .st-cleared {
+  inset: 24px auto auto 16px;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 18px;
+  font-size: 20px;
+}
+
+.st-row .st-star {
+  width: 30px;
+}
+
+/* About the game: many Worlds on a wall that is larger than its picture. */
+
+.st-worlds {
+  background: var(--brand);
+}
+
+.st-wall {
+  position: absolute;
+  top: -34px;
+  left: -44px;
+  display: grid;
+  grid-template-columns: repeat(3, 176px);
+  gap: 12px;
+  rotate: -7deg;
+}
+
+.st-wall img {
+  width: 176px;
+  height: 100px;
+  border-radius: 14px;
+  object-fit: cover;
+  translate: 0 46px;
+  transition: translate 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) var(--delay);
+}
+
+.st-wall[data-on] img {
+  translate: 0 0;
+}
+
+/* Relaxed Mode. */
+
+.st-panel {
+  position: absolute;
+  top: 26px;
+  left: 26px;
+  display: grid;
+  width: calc(100% - 52px);
+  border-radius: 18px;
+  font-size: 15px;
+  font-weight: 600;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(18 63 51 / 8%), 0 18px 36px -14px rgb(11 42 34 / 34%);
+}
+
+.st-panel > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding-inline: 18px;
+  border-top: 1px solid rgb(18 63 51 / 10%);
+}
+
+.st-clock {
+  position: relative;
+  overflow: hidden;
+  height: 76px;
+  font-family: var(--display);
+  font-size: 34px;
+  line-height: 76px;
+  color: var(--brand);
+}
+
+.st-clock > span {
+  position: absolute;
+  left: 18px;
+  will-change: transform;
+  transition: transform 0.45s cubic-bezier(0.45, 0, 0.1, 1) 0.1s;
+}
+
+/* The one rolls out of its row as the other rolls in. */
+.st-clock > span + span,
+[data-on] .st-clock > span {
+  transform: translateY(-76px);
+}
+
+.st-clock > span + span {
+  transform: translateY(76px);
+}
+
+[data-on] .st-clock > span + span {
+  transform: none;
+}
+
+.st-keys {
+  position: absolute;
+  right: 14px;
+  bottom: 18px;
+  transform-origin: 100% 100%;
+  scale: 1.75;
+}
+
+.st-keys .ss-kbd__key {
+  color: var(--ink);
+  background: #fff;
+}
+
+/* No adverts, accounts or trackers. */
+
+.st-gulp {
+  position: absolute;
+  top: 0;
+  left: calc(var(--middle) - 84px);
+  width: 168px;
+  height: 290px;
+  overflow: hidden;
+  border-radius: 0 0 50% 50% / 0 0 62px 62px;
+}
+
+.st-gulp > b {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  padding: 8px 18px;
+  border-radius: 24px;
+  font-size: 17px;
+  color: var(--ink);
+  background: #fff;
+  translate: -50% 0;
+  will-change: transform;
+  transition: translate 0.6s cubic-bezier(0.5, 0, 0.8, 0.5) var(--delay), rotate 0.6s ease-in var(--delay);
+}
+
+.st-gulp > b:nth-child(2) {
+  top: 70px;
+}
+
+.st-gulp > b:nth-child(1) {
+  top: 120px;
+}
+
+[data-on] .st-gulp > b {
+  translate: -50% 290px;
+  rotate: 9deg;
+}
+
+.st-free > strong {
+  position: absolute;
+  top: 2px;
+  left: var(--middle);
+  font-family: var(--display);
+  font-size: 132px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--mustard);
+  transform-origin: 50% 100%;
+  scale: 0;
+  translate: -50% 0;
+  will-change: transform;
+  transition: scale 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) 1s;
+}
+
+.st-free[data-on] > strong {
+  scale: 1;
+}
+
+/* At the top of the other screens. */
+
+.st-slots {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.st-slots > span {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  box-sizing: border-box;
+  width: 104px;
+  height: 130px;
+  padding: 14px 6px 0;
+  border-radius: 18px;
+  font-size: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(18 63 51 / 8%), 0 12px 24px -12px rgb(11 42 34 / 30%);
+}
+
+.st-slots img {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  filter: brightness(0);
+  opacity: 0.3;
+}
+
+.st-slots b {
+  scale: 0;
+  will-change: transform;
+}
+
+.st-slots [data-found] img,
+.st-slots[data-on] [data-new] img {
+  filter: none;
+  opacity: 1;
+}
+
+.st-slots [data-found] b,
+.st-slots[data-on] [data-new] b {
+  scale: 1;
+}
+
+.st-slots [data-new] b {
+  transition: scale 0.35s cubic-bezier(0.25, 0.8, 0.25, 1) 0.15s;
+}
+
+.st-slots [data-new] img {
+  transition: filter 0.4s, opacity 0.3s, scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.st-slots:not([data-on]) [data-new] img {
+  scale: 0.86;
+}
+
+.st-gold {
+  background: radial-gradient(circle at 50% 30%, #fffaea, #ffe0a0);
+}
+
+.st-awards {
+  position: absolute;
+  inset: 0;
+}
+
+.st-awards img {
+  position: absolute;
+  bottom: -14px;
+  left: calc(50% - 78px);
+  width: 156px;
+  height: 154px;
+  object-fit: contain;
+  translate: 0 60px;
+  opacity: 0;
+  transition: translate 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) var(--delay), opacity 0.2s var(--delay);
+}
+
+.st-awards img:nth-child(2) {
+  left: calc(50% - 186px);
+  bottom: -30px;
+}
+
+.st-awards img:nth-child(3) {
+  left: calc(50% + 30px);
+  bottom: -30px;
+}
+
+.st-awards[data-on] img {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.st-wave,
+.st-added {
+  position: absolute;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 700;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(18 63 51 / 8%), 0 8px 18px -8px rgb(11 42 34 / 36%);
+}
+
+.st-wave {
+  top: 14px;
+  left: 14px;
+}
+
+.st-added {
+  top: 14px;
+  left: 104px;
+  color: #fff;
+  background: var(--good);
+  transform-origin: 0 50%;
+  scale: 0;
+  will-change: transform;
+  transition: scale 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
+}
+
+[data-on] > .st-added {
+  scale: 1;
+}
+
+.st-daily img {
+  position: absolute;
+  max-width: none;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.st-daily .st-back {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.st-daily .st-front,
+.st-daily .st-side {
+  filter: drop-shadow(0 8px 8px rgb(11 42 34 / 34%));
+  translate: 0 70px;
+  opacity: 0;
+  transition: translate 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.35s;
+}
+
+.st-daily .st-front {
+  right: 14px;
+  bottom: -26px;
+  width: 156px;
+  height: 150px;
+}
+
+.st-daily .st-side {
+  right: 152px;
+  bottom: -10px;
+  width: 70px;
+  height: 70px;
+  transition-delay: 0.11s;
+}
+
+[data-on] > :is(.st-front, .st-side) {
+  translate: 0 0;
+  opacity: 1;
+}
+
+.st-courses {
+  position: absolute;
+  top: 38px;
+  left: 24px;
+  display: flex;
+  gap: 12px;
+}
+
+.st-courses > span {
+  display: grid;
+  gap: 2px;
+  place-content: center;
+  justify-items: center;
+  width: 88px;
+  height: 90px;
+  border-radius: 18px;
+  font-family: var(--display);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--brand);
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(18 63 51 / 8%), 0 12px 24px -12px rgb(11 42 34 / 30%);
+}
+
+.st-courses b {
+  font-weight: 400;
+}
+
+.st-courses span > span {
+  position: relative;
+  width: 22px;
+  height: 22px;
+}
+
+.st-courses svg {
+  position: absolute;
+  inset: 0;
+  width: 22px;
+  transition: opacity 0.25s, scale 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.st-courses [data-state='cleared'] .st-star,
+.st-courses span:not([data-state='cleared']) > span > .st-tick {
+  scale: 0.3;
+  opacity: 0;
+}
+
+.st-courses [data-state='cleared'] {
+  color: #fff;
+  background: var(--brand);
+}
+
+.st-courses [data-state='next'] {
+  color: var(--ink);
+  background: var(--mustard);
+}
+
+/* While a World is on its way. */
+
+.download-stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: min(30rem, 100%);
+  height: 11rem;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: linear-gradient(var(--light), var(--dark));
+  box-shadow: var(--raised);
+}
+
+.download-stage > div {
+  position: relative;
+  height: 100%;
+}
+
+.st-roller {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: translate 0.35s linear;
+}
+
+[data-motion='reduced'] :is(.st-roller, .download-stage *) {
+  transition: none;
+}

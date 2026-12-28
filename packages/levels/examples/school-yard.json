@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "world": "school",
+  "seed": 1,
+  "timeLimit": 300,
+  "tierMass": [5, 20, 55, 100, 100],
+  "objects": {
+    "books": { "shape": "box", "size": [1, 0.9, 0.8], "material": "soft" },
+    "school bag": { "shape": "box", "size": [0.95, 1.1, 0.75], "material": "soft" },
+    "lunch box": { "shape": "box", "size": [1, 0.8, 0.6], "material": "plastic" },
+    "football": { "shape": "sphere", "size": [0.9, 0.9, 0.9], "material": "soft" },
+    "globe": { "shape": "cylinder", "size": [0.9, 1.2, 0.9], "material": "plastic" },
+    "school chair": { "shape": "box", "size": [0.8, 1.2, 0.8], "material": "plastic" },
+    "pencil pot": { "shape": "cylinder", "size": [0.75, 1.2, 0.75], "material": "plastic" },
+    "trophy": { "shape": "box", "size": [1, 1.2, 0.65], "material": "metal" },
+    "traffic cone": { "shape": "cylinder", "size": [0.8, 1, 0.8], "material": "plastic" },
+    "litter bin": { "shape": "cylinder", "size": [0.8, 1.2, 0.8], "material": "wood" },
+    "pigeon": { "shape": "box", "size": [0.5, 0.75, 0.95], "material": "soft" },
+    "school desk": { "shape": "box", "size": [1.7, 1.1, 1.2], "material": "wood" },
+    "lockers": { "shape": "box", "size": [2, 2.4, 1.1], "material": "metal" },
+    "blackboard": { "shape": "box", "size": [1.8, 2.2, 1.2], "material": "wood" },
+    "bicycle": { "shape": "box", "size": [0.8, 1.35, 2.1], "material": "metal" },
+    "vaulting box": { "shape": "box", "size": [1.2, 1.4, 2], "material": "wood" },
+    "piano": { "shape": "box", "size": [1.8, 1.5, 1.1], "material": "wood" },
+    "bench": { "shape": "box", "size": [2.4, 1.1, 1], "material": "wood" },
+    "seesaw": { "shape": "box", "size": [1, 1.2, 3.2], "material": "wood" },
+    "table tennis table": { "shape": "box", "size": [1.7, 1.15, 2.9], "material": "wood" },
+    "basketball hoop": { "shape": "box", "size": [2.2, 4.4, 2], "material": "metal" },
+    "sandpit": { "shape": "cylinder", "size": [3.2, 0.75, 3.2], "material": "wood" },
+    "car": { "shape": "box", "size": [1.8, 1.6, 2.9], "material": "metal" },
+    "street tree": { "shape": "cylinder", "size": [3, 4.6, 3], "material": "wood" },
+    "apple tree": { "shape": "cylinder", "size": [3.2, 4.2, 3.2], "material": "wood" },
+    "slide": { "shape": "box", "size": [1.6, 3, 4], "material": "plastic" },
+    "roundabout": { "shape": "cylinder", "size": [3.8, 1.2, 3.8], "material": "metal" },
+    "swings": { "shape": "box", "size": [4, 3, 2.2], "material": "metal" },
+    "football goal": { "shape": "box", "size": [4.2, 2.2, 1.7], "material": "metal" },
+    "climbing frame": { "shape": "box", "size": [4.4, 3.8, 4.2], "material": "wood" },
+    "bike shelter": { "shape": "box", "size": [5.2, 2.8, 2.6], "material": "metal" },
+    "mobile classroom": { "shape": "box", "size": [6.4, 3.9, 4.6], "material": "wood" },
+    "school bus": { "shape": "box", "size": [3.4, 4.4, 7.4], "material": "metal" }
+  },
+  "targets": ["school bus"],
+  "mechanics": [
+    {
+      "type": "bell",
+      "first": 5,
+      "every": 60,
+      "warning": 3,
+      "speed": 1.8,
+      "people": ["pupil red", "pupil blue", "pupil green", "pupil yellow"],
+      "crowds": [
+        { "path": [[-34, 24], [34, 24]], "size": 8, "abreast": 1 }
+      ]
+    }
+  ],
+  "layout": {
+    "width": 66,
+    "depth": 54,
+    "ground": {
+      "surface": "paving",
+      "areas": [
+        { "surface": "grass", "x": 0, "z": -2, "width": 60, "depth": 12 }
+      ],
+      "paths": [
+        { "surface": "road", "width": 8, "points": [[-33, -19], [33, -19]] },
+        { "surface": "path", "width": 3.2, "points": [[-33, 24], [33, 24]] }
+      ]
+    },
+    "placements": [
+      { "kind": "books", "x": 3, "z": 19 },
+      { "kind": "school bag", "x": 5, "z": 19, "turn": -15 },
+      { "kind": "lunch box", "x": 7, "z": 19, "turn": 15 },
+      { "kind": "football", "x": 9, "z": 19 },
+      { "kind": "globe", "x": -3, "z": 19 },
+      { "kind": "school chair", "x": -5, "z": 19, "turn": 20 },
+      { "kind": "pencil pot", "x": -7, "z": 19 },
+      { "kind": "trophy", "x": -9, "z": 19 },
+      { "kind": "traffic cone", "x": 11.4, "z": 19 },
+      { "kind": "litter bin", "x": 13.4, "z": 19 },
+      { "kind": "pigeon", "x": -11.4, "z": 19, "turn": 30 },
+      { "kind": "pigeon", "x": -12.6, "z": 18.4, "turn": -20 },
+      { "kind": "school desk", "x": -13.4, "z": 14 },
+      { "kind": "lockers", "x": -9.4, "z": 14 },
+      { "kind": "blackboard", "x": -5.6, "z": 14 },
+      { "kind": "bicycle", "x": -2.4, "z": 14, "turn": 60 },
+      { "kind": "vaulting box", "x": 1.4, "z": 14.4, "turn": 30 },
+      { "kind": "piano", "x": 5.2, "z": 14 },
+      { "kind": "bench", "x": 9.4, "z": 14 },
+      { "kind": "seesaw", "x": -21, "z": 8, "turn": 45 },
+      { "kind": "table tennis table", "x": -16, "z": 8, "turn": 60 },
+      { "kind": "basketball hoop", "x": -11, "z": 8 },
+      { "kind": "sandpit", "x": -6, "z": 8 },
+      { "kind": "car", "x": 0, "z": 8, "turn": 40 },
+      { "kind": "street tree", "x": 6, "z": 8 },
+      { "kind": "apple tree", "x": 12, "z": 8 },
+      { "kind": "slide", "x": -24, "z": -1, "turn": 25 },
+      { "kind": "roundabout", "x": -17.4, "z": -1 },
+      { "kind": "swings", "x": -10.6, "z": -1 },
+      { "kind": "football goal", "x": 10, "z": 1 },
+      { "kind": "climbing frame", "x": 18, "z": -0.6 },
+      { "kind": "bike shelter", "x": 26, "z": 0.4 },
+      { "kind": "mobile classroom", "x": -14, "z": -18 },
+      { "kind": "school bus", "x": 12, "z": -19, "turn": 60 }
+    ],
+    "scenery": [
+      { "kind": "school entrance", "x": -5, "z": -30.1 },
+      { "kind": "classroom block", "x": 5, "z": -30.1 }
+    ]
+  }
+}

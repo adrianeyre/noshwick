@@ -1,0 +1,28 @@
+{
+  "name": "@noshwick/models",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Every 3D model: its source, its record and the finished files, with the checks that they must pass.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./files": "./src/inspect.ts",
+    "./credits": "./src/credits.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json",
+    "models:build": "node scripts/build.ts",
+    "avatar:build": "node scripts/build-avatar.ts",
+    "models:check": "node scripts/check.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "ktx2-encoder": "0.6.0",
+    "meshoptimizer": "1.3.0"
+  }
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Search engines and links in messages show these. They need whole addresses, and src/text.ts has the same title. -->
+    <title>Noshwick – a free 3D browser game about a hungry hole</title>
+    <meta name="description" content="Steer a hungry hole through 18 Worlds and swallow everything, from litter bins to skyscrapers. Free to play in your browser, with no adverts and no account." />
+    <link rel="canonical" href="https://noshwick.adrianeyre.co.uk/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content="Adrian Eyre" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Noshwick" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content="https://noshwick.adrianeyre.co.uk/" />
+    <meta property="og:title" content="Noshwick – a free 3D browser game about a hungry hole" />
+    <meta property="og:description" content="Steer a hungry hole through 18 Worlds and swallow everything, from litter bins to skyscrapers. Free to play in your browser, with no adverts and no account." />
+    <meta property="og:image" content="https://noshwick.adrianeyre.co.uk/social-card.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Noshwick sign above a toy-like city, seen from the air, with a round hole in the pavement ready to swallow it." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Noshwick – a free 3D browser game about a hungry hole" />
+    <meta name="twitter:description" content="Steer a hungry hole through 18 Worlds and swallow everything, from litter bins to skyscrapers. Free to play in your browser, with no adverts and no account." />
+    <meta name="twitter:image" content="https://noshwick.adrianeyre.co.uk/social-card.jpg" />
+    <meta name="twitter:image:alt" content="The Noshwick sign above a toy-like city, seen from the air, with a round hole in the pavement ready to swallow it." />
+    <!-- Browser tabs, phones and installed games. scripts/draw-icons.ts draws them. -->
+    <meta name="application-name" content="Noshwick" />
+    <meta name="apple-mobile-web-app-title" content="Noshwick" />
+    <meta name="theme-color" content="#d9ecd9" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-167.png" sizes="167x167" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-152.png" sizes="152x152" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-120.png" sizes="120x120" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "WebSite", "@id": "https://noshwick.adrianeyre.co.uk/#website", "url": "https://noshwick.adrianeyre.co.uk/", "name": "Noshwick", "inLanguage": "en-GB" },
+          {
+            "@type": ["VideoGame", "WebApplication"],
+            "@id": "https://noshwick.adrianeyre.co.uk/#game",
+            "url": "https://noshwick.adrianeyre.co.uk/",
+            "name": "Noshwick",
+            "description": "Steer a hungry hole through 18 Worlds and swallow everything, from litter bins to skyscrapers. Free to play in your browser, with no adverts and no account.",
+            "image": ["https://noshwick.adrianeyre.co.uk/social-card.jpg", "https://noshwick.adrianeyre.co.uk/icon-512.png"],
+            "screenshot": ["https://noshwick.adrianeyre.co.uk/screenshots/wide.webp", "https://noshwick.adrianeyre.co.uk/screenshots/narrow.webp"],
+            "inLanguage": "en-GB",
+            "genre": ["Puzzle", "Casual", "Action"],
+            "playMode": "SinglePlayer",
+            "gamePlatform": ["Web browser", "Mobile", "Desktop"],
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Needs JavaScript and WebGL 2",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+            "author": { "@type": "Person", "name": "Adrian Eyre", "url": "https://github.com/adrianeyre" }
+          }
+        ]
+      }
+    </script>
+    <style>
+      /* What is on the screen until the code arrives, which then replaces it. It looks like .message in style.css. */
+      .arriving {
+        display: grid;
+        grid-template-columns: minmax(0, auto);
+        gap: 1rem;
+        place-content: center;
+        justify-items: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        padding: 1rem;
+        box-sizing: border-box;
+        text-align: center;
+        font: 600 1.125rem system-ui, sans-serif;
+        color: #14231d;
+        background: #d9ecd9;
+      }
+      .arriving img {
+        width: 13rem;
+        max-width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="arriving">
+        <img src="/src/identity/logo.svg" alt="Noshwick" width="749" height="252" style="height: auto" />
+        <p role="status">Loading…</p>
+        <noscript>
+          <h1>A free 3D browser game about a hungry hole</h1>
+          <p>Steer a hole through 18 Worlds, swallow small things to grow, and then swallow the town. There are no adverts and no accounts.</p>
+          <p>Noshwick needs JavaScript. Turn it on in your browser’s settings, and reload the page.</p>
+        </noscript>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

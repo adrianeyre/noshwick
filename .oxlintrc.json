@@ -1,0 +1,97 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "react"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "ignorePatterns": ["**/dist/**", "**/dist-editor/**", "**/playwright-report/**", "**/test-results/**", "apps/web/src/stage/kit/**"],
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react/rules-of-hooks": "error",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }]
+  },
+  "overrides": [
+    {
+      "files": ["packages/simulation/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["react", "react/*", "react-dom", "react-dom/*", "three", "three/*", "@react-three/*", "@noshwick/web", "@noshwick/web/*", "**/apps/**"],
+                "message": "The simulation must not depend on React, three.js or the web app (ADR-0001)."
+              }
+            ]
+          }
+        ],
+        "no-restricted-globals": [
+          "error",
+          "window",
+          "document",
+          "navigator",
+          "location",
+          "localStorage",
+          "sessionStorage",
+          "indexedDB",
+          "requestAnimationFrame",
+          "cancelAnimationFrame",
+          "fetch",
+          "performance",
+          "Date",
+          "crypto"
+        ]
+      }
+    },
+    {
+      "files": ["packages/simulation/src/**"],
+      "rules": {
+        "no-restricted-properties": [
+          "error",
+          { "object": "Math", "property": "random", "message": "All randomness must come from the seed. Use createRandom." },
+          { "object": "Math", "property": "sin", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "cos", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "tan", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "asin", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "acos", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "atan", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "atan2", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "sinh", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "cosh", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "tanh", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "asinh", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "acosh", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "atanh", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "exp", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "expm1", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "log", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "log2", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "log10", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "log1p", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "pow", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "cbrt", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." },
+          { "object": "Math", "property": "hypot", "message": "Engines may round this differently, so runs would not repeat (PRD section 11)." }
+        ]
+      }
+    },
+    {
+      "files": ["apps/web/src/**/*.tsx"],
+      "rules": {
+        "react/jsx-no-literals": "error",
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@noshwick/simulation",
+                "importNames": ["Simulation", "Runner"],
+                "message": "Components only draw the game. Only game.ts may change a simulation (ADR-0001)."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

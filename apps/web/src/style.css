@@ -1,0 +1,2964 @@
+/* Both typefaces come with the game, so that no other site hears of a visit and they are there offline. */
+@font-face {
+  font-family: Caprasimo;
+  font-display: swap;
+  src: url('./identity/fonts/caprasimo.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Figtree;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('./identity/fonts/figtree.woff2') format('woff2');
+}
+
+/* What each colour is for is in docs/identity/README.md. */
+:root {
+  --brand: #123f33;
+  --ink: #14231d;
+  --soft-ink: #41554b;
+  --faint: #76907f;
+  --verge: #d9ecd9;
+  --hush: #edf4ed;
+  --mustard: #f5b93a;
+  --jam: #a8203f;
+  --good: #1c6b38;
+  --panel: rgb(255 255 255 / 92%);
+  --display: Caprasimo, Georgia, serif;
+  /* The side of a button that can be pressed. */
+  --deep: #0b2a22;
+  /* Under a mouse. */
+  --brand-hover: #1d5c49;
+  --mustard-hover: #ffd06b;
+  --edge: 1rem;
+  --left: max(var(--edge), env(safe-area-inset-left));
+  --right: max(var(--edge), env(safe-area-inset-right));
+
+  /* What lies on the page: a hairline at its edge and a soft shadow below it. */
+  --raised: 0 0 0 1px rgb(18 63 51 / 9%), 0 1px 2px rgb(11 42 34 / 6%), 0 0.75rem 1.75rem -1rem rgb(11 42 34 / 28%);
+  /* What the pointer is over. */
+  --lifted: 0 0 0 1px rgb(18 63 51 / 16%), 0 2px 4px rgb(11 42 34 / 8%), 0 1.25rem 2rem -1rem rgb(11 42 34 / 38%);
+  font-family: Figtree, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--verge);
+}
+
+/* Together with touch-action on the scene, these stop a drag from scrolling, zooming or refreshing the page. */
+html,
+body {
+  margin: 0;
+  overscroll-behavior: none;
+}
+
+/* Whatever takes the focus stops above the footer, which says here how high it is (information/Footer.tsx). */
+html {
+  scroll-padding-block: 1rem calc(var(--footer, 6rem) + 1rem);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+legend {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--brand);
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  border: 2px solid var(--brand);
+  border-radius: 0.875rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  background: var(--brand);
+  box-shadow: 0 0.1875rem 0 var(--deep);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s, translate 0.1s, box-shadow 0.1s;
+}
+
+.quiet {
+  border-color: var(--faint);
+  color: var(--brand);
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(11 42 34 / 10%);
+}
+
+@media (hover: hover) {
+  button:hover,
+  .button:hover {
+    background: var(--brand-hover);
+  }
+
+  .quiet:hover {
+    border-color: var(--brand);
+    background: var(--hush);
+  }
+}
+
+/* It goes down as far as its side is high. */
+button:active,
+.button:active {
+  translate: 0 0.125rem;
+  box-shadow: 0 0.0625rem 0 var(--deep);
+}
+
+[data-motion='reduced'] :is(button, .button, a, .stop, .choice) {
+  transition: none;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 3;
+  top: 0.5rem;
+  left: var(--left);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.screen main > .setting {
+  justify-content: flex-start;
+}
+
+.screen main .options section {
+  gap: 0.875rem;
+}
+
+.setting select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border: 2px solid var(--faint);
+  border-radius: 0.875rem;
+  font: inherit;
+  color: var(--brand);
+  background: #fff;
+}
+
+.downloads {
+  display: grid;
+  gap: 0.75rem;
+}
+
+progress {
+  width: min(20rem, 100%);
+  height: 1rem;
+  accent-color: var(--brand);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.message {
+  display: grid;
+  /* No wider than the screen, however large the text is. */
+  grid-template-columns: minmax(0, auto);
+  gap: 1rem;
+  place-content: center;
+  justify-items: center;
+  min-height: 100dvh;
+  padding: 1rem;
+  box-sizing: border-box;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* The sign on the way in, on every page that has only a message. The words of the page say enough without it. */
+.message::before {
+  width: 13rem;
+  max-width: 100%;
+  aspect-ratio: 749 / 252;
+  margin-bottom: 0.5rem;
+  background: url('./identity/logo.svg') center / contain no-repeat;
+  content: '';
+}
+
+.message h1 {
+  font-size: 1.5rem;
+}
+
+.message [role='alert'] {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}
+
+/* Every screen besides a Level: a bar at the top, what the screen is for, and the footer. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.top-bar {
+  padding: max(0.625rem, env(safe-area-inset-top)) var(--right) 0.625rem var(--left);
+  background: #fff;
+  box-shadow: 0 1px 0 rgb(18 63 51 / 12%);
+}
+
+.top-bar > div {
+  display: grid;
+  grid-template: 'logo coins gear' 'tabs tabs tabs' / minmax(0, 1fr) auto auto;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.top-bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: tabs;
+  gap: 0.25rem;
+}
+
+.top-bar nav a {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 0.375rem;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.25rem clamp(0.125rem, 1.2vw, 0.75rem);
+  border-radius: 1.375rem;
+  font-weight: 600;
+  color: var(--brand);
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: background-color 0.15s;
+}
+
+.top-bar nav svg {
+  display: none;
+  flex: none;
+  width: 1.375rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .top-bar nav a:hover {
+    background: var(--hush);
+  }
+}
+
+.top-bar nav a[aria-current],
+.top-bar .button[aria-current] {
+  color: #fff;
+  background: var(--brand);
+}
+
+@media (min-width: 40rem) {
+  .top-bar nav svg {
+    display: block;
+  }
+}
+
+@media (min-width: 64rem) {
+  .top-bar > div {
+    grid-template: 'logo tabs coins gear' / 10rem minmax(0, 1fr) auto auto;
+    column-gap: 1.25rem;
+  }
+
+  .top-bar nav a {
+    flex: 0 1 auto;
+  }
+}
+
+.screen {
+  flex: 1 0 auto;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(72rem + 2 * var(--edge));
+  margin-inline: auto;
+  padding: 1.25rem var(--right) 2.5rem var(--left);
+  line-height: 1.5;
+}
+
+/* What is mostly read is no wider than is comfortable. */
+.screen:has(> main:is([data-screen='settings'], [data-screen='credits'], [data-screen='privacy'])) {
+  max-width: 48rem;
+}
+
+.screen main > p {
+  max-width: 44rem;
+}
+
+.logo {
+  display: block;
+  width: min(10rem, 100%);
+  height: auto;
+}
+
+.solid {
+  fill: currentcolor;
+  stroke: none;
+}
+
+.coins {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.top-bar .coins {
+  padding: 0.375rem 0.875rem 0.375rem 0.5rem;
+  border-radius: 1.5rem;
+  background: var(--hush);
+}
+
+.coins svg {
+  width: 1.375rem;
+  fill: var(--mustard);
+  stroke: #7a4b00;
+  stroke-width: 2;
+}
+
+.coins .inner {
+  fill: #ffdd8f;
+  stroke-width: 1;
+}
+
+.screen main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.screen main > h1 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+/* They have the focus only so that screen readers say them. No key does anything there. */
+h1:focus,
+main:focus {
+  outline: none;
+}
+
+.screen h2 {
+  font-size: 1.5rem;
+}
+
+.screen main section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+}
+
+.prose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  max-width: 46rem;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.prose h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.prose ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.prose li {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.prose .points {
+  gap: 0.5rem;
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+
+.prose .points li {
+  display: list-item;
+}
+
+.prose a {
+  color: var(--brand);
+}
+
+.prose summary {
+  padding-block: 0.625rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.prose .legal {
+  font-size: 0.875rem;
+  white-space: pre-line;
+}
+
+.prose .points strong {
+  color: var(--brand);
+}
+
+.prose .about {
+  display: block;
+}
+
+.updated {
+  font-size: 0.9375rem;
+  color: var(--soft-ink);
+}
+
+/* Always in sight, except where it would cover too much of the page. */
+.site-footer {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  padding: 0.4375rem var(--right) max(0.4375rem, env(safe-area-inset-bottom)) var(--left);
+  font-size: 0.875rem;
+  color: #fff;
+  background: var(--brand);
+  box-shadow: 0 -0.1875rem 0 var(--mustard);
+}
+
+.site-footer[data-pinned='false'] {
+  position: static;
+}
+
+.site-footer nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(0.75rem, 3vw, 1.125rem);
+  justify-content: center;
+}
+
+.site-footer nav li {
+  display: flex;
+}
+
+.site-footer nav :is(a, button) {
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  font: inherit;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+  text-decoration: none;
+  color: inherit;
+  background: none;
+  box-shadow: none;
+}
+
+.site-footer nav :is(a, button):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.site-footer nav :focus-visible {
+  outline-color: var(--mustard);
+}
+
+.site-footer .commit {
+  display: none;
+}
+
+@media (min-width: 30rem) {
+  .site-footer .commit {
+    display: inline;
+  }
+}
+
+.site-footer nav svg {
+  flex: none;
+  width: 1.125rem;
+  fill: currentcolor;
+}
+
+.warning {
+  padding: 0.625rem 1rem;
+  border: 2px solid var(--jam);
+  border-radius: 1rem;
+  font-weight: 600;
+  color: var(--jam);
+  background: #fff;
+}
+
+.screen > .warning {
+  margin-top: 1rem;
+}
+
+.card {
+  position: relative;
+  padding: 1.25rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: var(--raised);
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  text-align: start;
+}
+
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-size: 1.25rem;
+}
+
+.group p {
+  font-size: 0.9375rem;
+}
+
+.toggle label,
+.group .setting {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+
+.group .setting {
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+
+.toggle input {
+  position: relative;
+  flex: none;
+  width: 3.25rem;
+  height: 2rem;
+  margin: 0;
+  border: 2px solid var(--brand);
+  border-radius: 1rem;
+  background: #fff;
+  appearance: none;
+  cursor: pointer;
+}
+
+.toggle input::before {
+  position: absolute;
+  inset: 0.25rem auto auto 0.25rem;
+  box-sizing: border-box;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--brand);
+  content: '';
+}
+
+.toggle input:checked {
+  background: var(--brand);
+}
+
+.toggle input:checked::before {
+  background: #fff;
+  translate: 1.25rem;
+}
+
+/* A device with high contrast draws its own colours, and no backgrounds. */
+@media (forced-colors: active) {
+  .toggle input::before {
+    background: ButtonText;
+  }
+
+  .toggle input:checked::before {
+    background: Highlight;
+  }
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 1rem;
+  align-items: center;
+  font-weight: 600;
+}
+
+.slider input {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0;
+}
+
+/* Somewhere to try the steering. It leaves room at its sides for a finger to scroll the page. */
+.trial {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.trial .ground {
+  position: relative;
+  display: grid;
+  place-content: center;
+  height: 9rem;
+  margin-inline: 1.5rem;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: conic-gradient(#8fcb6b 25%, #a3d982 0 50%, #8fcb6b 0 75%, #a3d982 0) 50% 50% / 3rem 3rem;
+  touch-action: none;
+  cursor: grab;
+}
+
+.trial .hole {
+  box-sizing: border-box;
+  width: 3rem;
+  height: 2.5rem;
+  border: 0.25rem solid #f2b34c;
+  border-radius: 50%;
+  outline: 0.125rem solid #0c2c24;
+  background: #0a1f1a;
+}
+
+/* What a screen is for: words, and a picture that runs off three edges of its card. */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: var(--raised);
+}
+
+.head > div:first-child {
+  display: grid;
+  gap: 0.75rem;
+  align-content: center;
+  justify-items: start;
+  padding: 1.25rem;
+  text-wrap: pretty;
+}
+
+@media (min-width: 44rem) {
+  .head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  }
+
+  .head > div:first-child {
+    padding: 1.25rem 2rem;
+    font-size: 1.0625rem;
+  }
+
+  .head .stage-picture {
+    min-height: 100%;
+  }
+}
+
+/* The Map. */
+
+.screen .welcome {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  color: #fff;
+  background: var(--brand);
+  box-shadow: var(--raised);
+}
+
+.welcome .words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  align-content: center;
+  justify-items: start;
+  padding: 1rem 1.125rem 1.125rem;
+}
+
+.welcome .where {
+  order: -1;
+  font-weight: 700;
+  color: var(--mustard);
+}
+
+.welcome h2 {
+  font-size: clamp(min(1.75rem, 8.5vw), 5.4vw, 4rem);
+  line-height: 1.02;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.welcome :focus-visible {
+  outline-color: var(--mustard);
+}
+
+/* It stops the picture, which moves for longer than five seconds, or plays it again. */
+.replay {
+  position: absolute;
+  z-index: 2;
+  top: 0.75rem;
+  right: 0.75rem;
+  border-color: transparent;
+  background: rgb(255 255 255 / 92%);
+}
+
+.welcome .replay:focus-visible {
+  outline: 3px solid var(--ink);
+  box-shadow: 0 0 0 7px var(--mustard);
+}
+
+.replay svg {
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.go {
+  gap: 0.5rem;
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--mustard);
+  box-shadow: 0 0.1875rem 0 var(--ink);
+}
+
+.go svg {
+  width: 1.25rem;
+  fill: currentcolor;
+}
+
+@media (hover: hover) {
+  .go:hover {
+    background: var(--mustard-hover);
+  }
+}
+
+@media (min-width: 44rem) {
+  /* The picture lies under the words, so that its ground goes all the way across. */
+  .screen .welcome {
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+  }
+
+  .hero-stage {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  .replay {
+    top: auto;
+    bottom: 0.75rem;
+  }
+
+  .welcome .words {
+    z-index: 1;
+    grid-row: 1;
+    grid-column: 1;
+    gap: 1rem;
+    padding: 2rem 0 2rem 2.5rem;
+    font-size: 1.125rem;
+  }
+
+  .welcome .go {
+    min-height: 3.25rem;
+    padding-inline: 1.75rem;
+  }
+}
+
+/* What the game is, in tiles: each with its words above and its picture below, which runs off its edges. */
+.facts > ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.facts li {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: var(--raised);
+}
+
+.facts li > div:first-child {
+  display: grid;
+  gap: 0.375rem;
+  align-content: start;
+  padding: 1.375rem 1.5rem 1.25rem;
+}
+
+/* The last is the dark one. */
+.facts li:last-child {
+  color: #fff;
+  background: var(--brand);
+}
+
+.facts li:last-child h3 {
+  color: #fff;
+}
+
+@media (min-width: 60rem) {
+  .facts > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .facts li:first-child,
+  .facts li:last-child {
+    grid-column: span 2;
+  }
+}
+
+.facts h3 {
+  font-size: 1.375rem;
+}
+
+.cards .card:not(.earned) {
+  box-shadow: 0 0 0 1px rgb(18 63 51 / 12%);
+}
+
+.offline {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-weight: 600;
+}
+
+.offline svg {
+  flex: none;
+  width: 1.25rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lock {
+  flex: none;
+  width: 1.125rem;
+  fill: var(--soft-ink);
+}
+
+/* One Course of the Map. */
+
+.courses-place {
+  container-type: inline-size;
+}
+
+.course {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.course-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.75rem 0.625rem;
+  align-items: center;
+  text-align: center;
+}
+
+.course-top h2 {
+  font-size: 1.625rem;
+  text-wrap: balance;
+}
+
+.course-top .round {
+  min-height: 2.75rem;
+}
+
+.course-top [aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.course-top .all-courses {
+  grid-column: 1 / -1;
+}
+
+.course .count {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.course .needs {
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+  padding: 0.75rem;
+  border: 2px dashed var(--faint);
+  border-radius: 0.875rem;
+  color: var(--ink);
+  background: var(--hush);
+}
+
+/* How many of the Levels are cleared. The mark is where the next Course opens. */
+.course .bar {
+  position: relative;
+  box-sizing: border-box;
+  height: 0.875rem;
+  overflow: hidden;
+  border: 2px solid var(--brand);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+}
+
+.bar i {
+  position: absolute;
+  inset-block: 0;
+  width: 0.1875rem;
+  background: var(--jam);
+}
+
+.prize {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.625rem;
+  border: 2px solid var(--mustard);
+  border-radius: 0.875rem;
+  text-align: start;
+}
+
+/* A Finale Course is the other way round: light on dark, inside a line of mustard. */
+.course.finale {
+  padding: 1.25rem;
+  border-radius: 1.5rem;
+  color: #fff;
+  background: var(--brand);
+  box-shadow: inset 0 0 0 0.1875rem var(--mustard), var(--raised);
+}
+
+.course.finale h2 {
+  color: #fff;
+}
+
+.course.finale .bar {
+  border-color: var(--mustard);
+  background: var(--deep);
+}
+
+.course.finale .bar span {
+  background: var(--mustard);
+}
+
+.course.finale .bar i {
+  background: #fff;
+}
+
+.course.finale :focus-visible {
+  outline-color: var(--mustard);
+}
+
+/* The Worlds in order: below each other on a phone, and in two rows where there is room. */
+.trail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.trail li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.stop {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  gap: 0.125rem 0.75rem;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 4.75rem;
+  padding-inline-end: 0.875rem;
+  overflow: hidden;
+  border-radius: 1.125rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: #fff;
+  box-shadow: var(--raised);
+  touch-action: manipulation;
+  transition: box-shadow 0.2s, translate 0.2s;
+}
+
+.stop > img {
+  grid-row: 1 / 3;
+  width: 100%;
+  height: 4.75rem;
+  object-fit: cover;
+}
+
+.stop > strong {
+  grid-column: 2;
+  align-self: end;
+  font-family: var(--display);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--brand);
+}
+
+.stop > small,
+.stop > .stars {
+  grid-column: 2;
+  align-self: start;
+  justify-content: start;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.stop .stars svg {
+  width: 1.25rem;
+}
+
+.stop > .lock,
+.stop > .done {
+  grid-row: 1 / 3;
+  grid-column: 3;
+}
+
+.stop > .offline {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+}
+
+.done {
+  flex: none;
+  width: 1.25rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stop.next {
+  background: var(--mustard);
+}
+
+.stop.next > strong {
+  color: var(--ink);
+}
+
+.stop.locked {
+  background: var(--hush);
+  box-shadow: 0 0 0 1px rgb(18 63 51 / 12%);
+}
+
+.stop.locked > img {
+  opacity: 0.8;
+  filter: grayscale(0.7);
+}
+
+@media (hover: hover) {
+  a.stop:hover {
+    box-shadow: var(--lifted);
+    translate: 0 -0.125rem;
+  }
+
+  a.stop.next:hover {
+    background: var(--mustard-hover);
+  }
+}
+
+/* The Avatar stands in front of the picture of the Level where the player is, which is larger for it on a phone. */
+.here .stop {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 0 0 0.75rem;
+}
+
+.here .stop > img {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  height: 9.375rem;
+}
+
+.here .stop > :is(strong, small, .stars) {
+  grid-column: 1;
+  padding-inline-start: 0.875rem;
+}
+
+.here .stop > :is(.lock, .done) {
+  margin-inline-end: 0.875rem;
+}
+
+.here .stop > :is(.lock, .done) {
+  grid-row: 2 / 4;
+  grid-column: 2;
+}
+
+.trail .avatar-spot {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  width: auto;
+  height: 9.375rem;
+  border-radius: 1.125rem 1.125rem 0 0;
+}
+
+/* A press on it opens the Level that it stands at. */
+.trail .avatar-spot,
+.trail .avatar-spot * {
+  pointer-events: none !important;
+}
+
+@container (min-width: 42rem) {
+  .course-top {
+    grid-template-columns: auto auto auto minmax(0, 1fr);
+    text-align: start;
+  }
+
+  .course-top .all-courses {
+    grid-column: 4;
+    justify-self: end;
+  }
+
+  .trail {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+
+  .stop,
+  .here .stop {
+    grid-template-rows: auto auto 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.25rem;
+    padding: 0 0 0.75rem;
+  }
+
+  .stop > img,
+  .here .stop > img,
+  .trail .avatar-spot {
+    height: 7rem;
+  }
+
+  .stop > img {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  .stop > :is(strong, small, .stars) {
+    grid-column: 1;
+    padding-inline-start: 0.75rem;
+  }
+
+  /* A long name needs the whole width. */
+  .stop > strong,
+  .here .stop > strong {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+    padding-inline-end: 0.5rem;
+  }
+
+  .stop > :is(.lock, .done),
+  .here .stop > :is(.lock, .done) {
+    grid-row: 3;
+    grid-column: 2;
+    margin-inline-end: 0.75rem;
+  }
+}
+
+@container (min-width: 54rem) {
+  .trail {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Six side by side make three whole rows of the eighteen Worlds. */
+@container (min-width: 66rem) {
+  .trail {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* With large text on a phone the picture goes above the words. A rem here grows with the text. */
+@container (max-width: 15rem) {
+  .stop {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .stop > img {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  .stop > :is(strong, small, .stars) {
+    grid-column: 1;
+  }
+
+  .stop > :is(.lock, .done) {
+    grid-row: 2 / 4;
+    grid-column: 2;
+  }
+
+  .prize {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Every Course, in blocks of ten. */
+
+.blocks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+/* A block out of sight costs nothing to draw. */
+.blocks section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 13rem;
+  /* Room for what lies around a Course, which would be cut off. */
+  margin: -0.375rem;
+  padding: 0.375rem;
+}
+
+.blocks h2 {
+  font-size: 1.25rem;
+}
+
+.blocks ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(3.5rem, 20% - 0.5rem), 1fr));
+  gap: 0.625rem;
+  margin-top: 0.5rem;
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  gap: 0.125rem;
+  place-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 4.25rem;
+  padding: 0.25rem 0;
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  box-shadow: var(--raised);
+  line-height: 1.15;
+  color: var(--brand);
+  text-decoration: none;
+  background: #fff;
+  touch-action: manipulation;
+}
+
+.cell strong {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.cell span:not(.visually-hidden) {
+  display: flex;
+  gap: 0.125rem;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.cell small {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.cell svg {
+  width: 0.875rem;
+}
+
+.cell[data-status='cleared'] {
+  color: #fff;
+  background: var(--brand);
+}
+
+.cell[data-status='locked'] {
+  color: var(--soft-ink);
+  background: var(--hush);
+  box-shadow: 0 0 0 1px rgb(18 63 51 / 12%);
+}
+
+.cell[aria-current] {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--mustard);
+}
+
+.cell.finale {
+  border: 0.375rem double currentcolor;
+  border-radius: 1.25rem;
+}
+
+@media (min-width: 44rem) {
+  .blocks ol {
+    grid-template-columns: repeat(auto-fill, minmax(max(4rem, 10% - 0.625rem), 1fr));
+  }
+}
+
+.examples ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.75rem;
+}
+
+.examples .button {
+  width: 100%;
+}
+
+/* The Avatar, wherever it stands. */
+
+.avatar-spot {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--verge);
+}
+
+.avatar-spot > svg {
+  position: absolute;
+  inset: 12% 0 0;
+  width: 100%;
+  height: 88%;
+  fill: rgb(18 63 51 / 25%);
+}
+
+.wardrobe,
+.options {
+  display: grid;
+  gap: 1rem;
+}
+
+.view,
+.wardrobe .offer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+}
+
+.view .setting {
+  flex: 1 1 10rem;
+}
+
+.view input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+}
+
+.wardrobe .preview .picture-3d {
+  height: min(24rem, 34dvh);
+  margin-block: 0;
+}
+
+.wardrobe .offer p {
+  flex: 1 1 100%;
+  min-height: 1.4em;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.choices .choice {
+  max-width: 100%;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  margin-bottom: 0.375rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.choice {
+  position: relative;
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.875rem;
+  border: 3px solid transparent;
+  border-radius: 1rem;
+  font-weight: 600;
+  background: #fff;
+  box-shadow: var(--raised);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Options that have a picture of the Avatar with them on, which runs off the sides of its tile. */
+.choices:has(.pictured) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7rem), 1fr));
+  gap: 0.625rem;
+}
+
+.choices .pictured {
+  flex-direction: column;
+  gap: 0.25rem;
+  justify-content: flex-start;
+  padding: 0 0.375rem 0.625rem;
+  overflow: hidden;
+  border-radius: 1.125rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.choices .pictured > img {
+  box-sizing: border-box;
+  width: calc(100% + 0.75rem);
+  height: 7rem;
+  margin-bottom: 0.25rem;
+  object-fit: contain;
+  object-position: 50% 100%;
+  background: linear-gradient(#f3f8f1, #dcebd8);
+}
+
+.choices .pictured:is([data-field='outfit'], [data-field='shape']) > img {
+  height: 9rem;
+}
+
+.switch.pictured {
+  padding: 0 1rem 0 0.75rem;
+  overflow: hidden;
+}
+
+.switch.pictured > img {
+  flex: none;
+  order: 1;
+  width: min(4rem, 18vw);
+  height: 4rem;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+@media (hover: hover) {
+  .choice:hover {
+    box-shadow: var(--lifted);
+  }
+}
+
+/* The real button covers all of its label, so that it can be found wherever the label is. */
+.choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice:has(:checked) {
+  border-color: var(--brand);
+}
+
+.choices .choice:has(:checked) {
+  color: #fff;
+  background: var(--brand);
+}
+
+.choice:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.switch {
+  justify-self: start;
+  max-width: 100%;
+}
+
+.switch input {
+  width: 1.375rem;
+  height: 1.375rem;
+  accent-color: var(--brand);
+}
+
+.dots {
+  display: flex;
+}
+
+.dots span {
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+.dots span + span {
+  margin-left: -0.625rem;
+}
+
+.choice:has(:checked) .dots span {
+  border-color: #fff;
+}
+
+.choice .coins {
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.choice .coins svg {
+  width: 1rem;
+}
+
+/* With enough room, the Avatar stands beside its options, and the hole beside what the shop has for it. */
+@media (min-width: 60rem) and (min-height: 38rem) {
+  .screen main[data-screen='shop'] {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: 2rem;
+    align-items: start;
+  }
+
+  [data-screen='shop'] > :is(h1, p) {
+    grid-column: 1 / -1;
+  }
+
+  [data-screen='shop'] > section {
+    grid-column: 2;
+  }
+
+  [data-screen='shop'] > .preview {
+    grid-row: 3 / span 4;
+    grid-column: 1;
+  }
+
+  [data-screen='shop'] .preview .picture-3d {
+    height: min(26rem, 45dvh);
+  }
+
+  .wardrobe {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+  }
+
+  .wardrobe .preview .picture-3d {
+    height: max(16rem, calc(100dvh - 26rem));
+  }
+}
+
+/* The Daily Challenge and Endless. */
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin-block: 0.75rem;
+}
+
+.screen .modes .card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.screen .modes .card {
+  overflow: hidden;
+}
+
+/* The picture goes to the edges of its card. */
+.modes .stage-picture {
+  flex: none;
+  margin: -1.25rem -1.25rem 0.5rem;
+}
+
+.modes .button {
+  margin-top: auto;
+}
+
+/* Takes no room while the game has nothing to say. */
+.news:not(:empty) {
+  margin-bottom: 1rem;
+}
+
+/* On a phone they are short, so that the Map still opens at the top for a new player. */
+@media (max-width: 30rem) {
+  .modes {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+    gap: 0.5rem;
+    margin-block: 0.5rem;
+  }
+
+  .screen .modes .card {
+    gap: 0.25rem;
+    padding: 0.75rem;
+  }
+
+  .modes .stage-picture {
+    margin: -0.75rem -0.75rem 0.25rem;
+  }
+
+  .modes h2 {
+    font-size: 1.125rem;
+  }
+
+  .modes p {
+    font-size: 0.875rem;
+  }
+
+  .modes .button {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+}
+
+.runs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* The Worlds, open or not, look like those on the Map. */
+.runs :is(.open, .shut) {
+  display: grid;
+  align-content: start;
+  box-sizing: border-box;
+  height: 100%;
+  padding-bottom: 0.875rem;
+  overflow: hidden;
+  border-radius: 1.125rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: #fff;
+  box-shadow: var(--raised);
+  transition: box-shadow 0.2s, translate 0.2s;
+}
+
+.runs :is(.open, .shut) > :not(img) {
+  padding-inline: min(1rem, 3vw);
+}
+
+.runs img {
+  width: 100%;
+  height: 7rem;
+  margin-bottom: 0.625rem;
+  object-fit: cover;
+}
+
+.runs strong {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--brand);
+}
+
+.runs small,
+.shut span {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.runs .shut {
+  color: var(--soft-ink);
+  background: var(--hush);
+  box-shadow: 0 0 0 1px rgb(18 63 51 / 12%);
+}
+
+.shut img {
+  opacity: 0.8;
+  filter: grayscale(0.7);
+}
+
+@media (hover: hover) {
+  .runs .open:hover {
+    box-shadow: var(--lifted);
+    translate: 0 -0.125rem;
+  }
+}
+
+/* The Album, the shop and achievements. */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.75rem, 1fr));
+  gap: 0.625rem;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0.5rem 0.375rem 0.625rem;
+  border: 3px solid transparent;
+  border-radius: 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: var(--raised);
+}
+
+@media (hover: hover) {
+  button.tile:hover {
+    background: #fff;
+    box-shadow: var(--lifted);
+  }
+}
+
+.tile[aria-pressed='true'] {
+  border-color: var(--brand);
+}
+
+.tile img,
+.tile .blank {
+  width: 5.5rem;
+  height: 5.5rem;
+}
+
+.unfound {
+  color: var(--soft-ink);
+  background: var(--hush);
+  box-shadow: 0 0 0 1px rgb(18 63 51 / 10%);
+}
+
+.unfound img {
+  filter: brightness(0);
+  opacity: 0.45;
+}
+
+.swatch {
+  width: 4rem;
+  height: 4rem;
+}
+
+.picture-3d {
+  position: relative;
+  height: 16rem;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--verge);
+  box-shadow: 0 0 0 1px rgb(18 63 51 / 9%);
+}
+
+.turnable {
+  height: min(20rem, 45dvh);
+  margin-block: 0.75rem;
+  touch-action: none;
+  cursor: grab;
+}
+
+.picture-3d > p {
+  position: absolute;
+  inset: auto 0 1rem;
+  font-weight: 600;
+}
+
+/* It stays in view while the player looks through what there is. */
+.screen .preview {
+  z-index: 1;
+  padding-bottom: 0.5rem;
+  background: var(--verge);
+}
+
+@media (min-height: 38rem) {
+  .preview {
+    position: sticky;
+    top: 0;
+    padding-top: 0.5rem;
+  }
+}
+
+.preview .picture-3d {
+  height: min(16rem, 27dvh);
+}
+
+.tile .coins {
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.tile .coins svg {
+  width: 1rem;
+}
+
+input[type='range'] {
+  accent-color: var(--brand);
+}
+
+.offer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+
+.offer h2 {
+  flex: 1 0 auto;
+}
+
+button:disabled,
+button[aria-disabled='true'] {
+  border-color: #66786e;
+  color: #3f4f46;
+  background: #dbe5dc;
+  box-shadow: none;
+  translate: none;
+  cursor: not-allowed;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0.625rem;
+}
+
+.cards .card {
+  padding: 0.75rem 3rem 0.75rem 1rem;
+  background: var(--hush);
+}
+
+.cards .earned {
+  background: #fff;
+}
+
+.cards .card:has(.swatch) {
+  padding-inline-start: 5.25rem;
+}
+
+.cards .swatch {
+  position: absolute;
+  inset: 0.5rem auto auto 0.625rem;
+}
+
+.cards h2,
+.cards h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.cards .tick {
+  position: absolute;
+  inset: 0.875rem 1rem auto auto;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Each achievement stands on its card, which opens it in 3D. */
+.cards.awards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(10rem, min(30%, 14rem))), 1fr));
+  gap: 0.75rem;
+}
+
+.cards .award {
+  position: relative;
+  padding: 0.75rem 1rem 1rem;
+  text-align: center;
+}
+
+.awards .award-picture {
+  display: block;
+  width: 100%;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: radial-gradient(circle at 50% 42%, #fffdf4, #ffe9b5 78%);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+/* Moving it would take the rest of the card from under the pointer, and the press would be lost. */
+.awards .award-picture:active {
+  box-shadow: none;
+  translate: none;
+}
+
+/* The whole card can be pressed. */
+.award-picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1.25rem;
+}
+
+.awards .award:not(.earned) .award-picture {
+  background: radial-gradient(circle at 50% 42%, #f1f3f1, #d9dfda 78%);
+}
+
+.award-picture img,
+.award-picture .blank {
+  display: block;
+  width: min(100%, 14rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.award .tick {
+  inset: 1.25rem 1.5rem auto auto;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+/* What the player hasn't earned yet has no colours, and fades into its card. */
+img.dull {
+  filter: grayscale(1) contrast(0.7) brightness(1.08);
+  opacity: 0.62;
+}
+
+.picture-3d.dull canvas {
+  filter: grayscale(1) contrast(0.7) brightness(1.08);
+}
+
+.note {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1d5c49;
+}
+
+dialog table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+dialog th,
+dialog td {
+  padding: 0.25rem 0.375rem;
+  border-bottom: 1px solid #dbe5dc;
+  text-align: right;
+}
+
+dialog th:first-child {
+  text-align: left;
+}
+
+/* Messages that come and go by themselves, below the hole. Drags pass through them. */
+.toasts {
+  position: fixed;
+  z-index: 2;
+  inset: auto 0 max(1rem, env(safe-area-inset-bottom), var(--footer, 0px) + 0.75rem);
+  display: grid;
+  gap: 0.375rem;
+  justify-items: center;
+  padding-inline: var(--left) var(--right);
+  pointer-events: none;
+}
+
+.toasts p {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--mustard);
+  border-radius: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+  color: #fff;
+  background: var(--brand);
+}
+
+/* Playing a Level. */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+}
+
+.scene:active {
+  cursor: grabbing;
+}
+
+/* Drags pass through everything here except the Pause button. */
+.hud,
+.intro,
+.details {
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hud {
+  position: fixed;
+  inset: max(0.5rem, env(safe-area-inset-top)) 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: 0 var(--right) 0 var(--left);
+}
+
+.lower {
+  display: contents;
+}
+
+.round {
+  width: 2.75rem;
+  padding: 0;
+  border-radius: 50%;
+  pointer-events: auto;
+}
+
+.round svg {
+  width: 1.5rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.progress {
+  box-sizing: border-box;
+  flex: 1 0 9.5rem;
+  padding: 0.25rem 0.75rem 0.375rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: var(--panel);
+}
+
+meter {
+  display: block;
+  width: 100%;
+  height: 0.75rem;
+}
+
+.time {
+  box-sizing: border-box;
+  min-width: 4rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: var(--panel);
+}
+
+.relaxed {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1rem;
+}
+
+.targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hud .targets {
+  flex: 1 0 60%;
+}
+
+.targets li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.75rem 0.125rem 0.375rem;
+  border-radius: 1rem;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  background: var(--panel);
+}
+
+.icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.icon pattern * {
+  stroke: rgb(12 32 25 / 45%);
+}
+
+.icon .lit {
+  filter: brightness(1.15);
+}
+
+.icon .shaded {
+  filter: brightness(0.75);
+}
+
+.done .icon {
+  opacity: 0.5;
+}
+
+.tick {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--good);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.combo {
+  padding: 0.25rem 0.75rem 0.375rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand);
+}
+
+.combo strong {
+  font-size: 1.25rem;
+}
+
+.combo .left {
+  display: block;
+  height: 0.25rem;
+  border-radius: 0.125rem;
+  background: var(--mustard);
+  transform-origin: left;
+}
+
+.frozen {
+  outline: 3px dashed #1769a8;
+  outline-offset: -3px;
+}
+
+/* With Sorting, the Target whose turn it is. */
+.targets .next {
+  outline: 3px solid var(--ink);
+  background: #fff;
+}
+
+.turn {
+  padding-inline: 0.375rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--ink);
+}
+
+.effects {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.effects li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.625rem 0.375rem 0.375rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--panel);
+}
+
+.effects svg {
+  width: 1.5rem;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.effects .left {
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.25rem;
+  background: var(--brand);
+  transform-origin: left;
+}
+
+.notices {
+  position: absolute;
+  inset: calc(100% + 0.5rem) 0 auto;
+  display: grid;
+  gap: 0.5rem;
+  justify-items: center;
+}
+
+.notice {
+  padding: 0.25rem 0.875rem;
+  border-radius: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--jam);
+}
+
+.bell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: calc(100% - 1.5rem);
+  box-sizing: border-box;
+  padding: 0.375rem 1rem 0.375rem 0.625rem;
+  border: 0.1875rem solid var(--ink);
+  border-radius: 1.25rem;
+  line-height: 1.25;
+  background: var(--mustard);
+}
+
+.bell svg {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: #fffbe8;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transform-origin: 50% 15%;
+  animation: ring 0.25s ease-in-out infinite alternate;
+}
+
+.heating svg {
+  fill: #e2401b;
+  stroke-width: 1.25;
+  transform-origin: 50% 90%;
+  animation: flicker 0.4s ease-in-out infinite alternate;
+}
+
+/* Two arrows that point opposite ways, so they need no filling. */
+.tide svg {
+  fill: none;
+  stroke: #0f5a73;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform-origin: 50% 50%;
+  animation: sway 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  from {
+    translate: -0.125rem;
+  }
+  to {
+    translate: 0.125rem;
+  }
+}
+
+.dropping svg {
+  fill: #f07a1c;
+  stroke-width: 1.25;
+  transform-origin: 50% 0;
+  animation: ring 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  from {
+    scale: 0.92 1;
+  }
+
+  to {
+    scale: 1 0.88;
+  }
+}
+
+@keyframes ring {
+  from {
+    rotate: -18deg;
+  }
+
+  to {
+    rotate: 18deg;
+  }
+}
+
+/* The setting decides, which follows the device until the player changes it. settings/mark.ts writes it here. */
+[data-motion='reduced'] .bell svg {
+  animation: none;
+}
+
+.intro {
+  position: fixed;
+  inset-inline: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  container-type: inline-size;
+}
+
+.intro > div {
+  display: grid;
+  gap: 0.375rem;
+  justify-items: center;
+  width: fit-content;
+  max-width: min(26rem, 100%);
+  box-sizing: border-box;
+  margin-inline: auto;
+  padding: 0.75rem min(1rem, 4vw);
+  border-radius: 1.5rem;
+  text-align: center;
+  background: var(--panel);
+}
+
+.intro h2 {
+  font-size: 1.125rem;
+}
+
+.move-hint {
+  display: grid;
+  justify-items: center;
+}
+
+.move-hint svg {
+  width: 7.5rem;
+  height: 3rem;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* With large text on a phone there is room only for the words. */
+@container (max-width: 15rem) {
+  .move-hint svg {
+    display: none;
+  }
+}
+
+.move-hint .way {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 3;
+  opacity: 0.6;
+}
+
+.move-hint .hand {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  animation: drag 2.4s ease-in-out infinite;
+}
+
+[data-motion='reduced'] .move-hint .hand {
+  animation: none;
+}
+
+@keyframes drag {
+  0%,
+  100% {
+    translate: -26px 0;
+  }
+
+  50% {
+    translate: 26px 0;
+  }
+}
+
+.named {
+  justify-content: center;
+}
+
+.details {
+  position: fixed;
+  inset: auto 0 0;
+  padding: 0.125rem var(--right) 0.125rem var(--left);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: var(--panel);
+}
+
+dialog {
+  box-sizing: border-box;
+  width: min(22rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 1rem);
+  padding: min(1.5rem, 6vw);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  border: 0;
+  border-radius: 1.5rem;
+  color: inherit;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(18 63 51 / 10%), 0 1.5rem 4rem -1rem rgb(11 42 34 / 50%);
+}
+
+dialog.wide {
+  width: min(34rem, calc(100% - 1.5rem));
+}
+
+/* Something long to read, below a title that stays. */
+dialog.reading[open] {
+  font-size: 1rem;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  width: min(46rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0.375rem;
+  overflow: hidden;
+  line-height: 1.5;
+  text-align: start;
+}
+
+.reading .top {
+  display: flex;
+  flex: none;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0.875rem 0.75rem 1.125rem;
+  border-bottom: 1px solid var(--faint);
+}
+
+.reading .top h2 {
+  min-width: 0;
+  font-size: 1.5rem;
+  hyphens: auto;
+}
+
+.reading .top button {
+  flex: none;
+}
+
+.reading .body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  min-height: 0;
+  padding: 1rem 1.125rem 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 0 0 0.875rem 0.875rem;
+}
+
+.reading .body:focus-visible {
+  outline-offset: -3px;
+}
+
+.reading h3 {
+  font-size: 1.1875rem;
+}
+
+.reading h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.reading .changes {
+  display: grid;
+  gap: 0.375rem;
+}
+
+dialog::backdrop {
+  background: rgb(12 32 25 / 45%);
+}
+
+dialog h2 {
+  font-size: 1.75rem;
+}
+
+dialog .targets {
+  margin-top: 0.5rem;
+}
+
+dialog .settings {
+  margin-top: 1rem;
+}
+
+dialog .targets li {
+  background: var(--hush);
+}
+
+.buttons {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+}
+
+/* The Avatar in the results. */
+dialog .avatar-spot {
+  height: min(12rem, 30dvh);
+  margin-top: 0.75rem;
+  border-radius: 1.25rem;
+}
+
+/* It lies on the picture, and comes last so that it is never the button that Enter presses. */
+.skip {
+  position: absolute;
+  top: 4.75rem;
+  right: 2rem;
+  min-height: 2.5rem;
+  padding-inline: 0.875rem;
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+}
+
+.stars svg {
+  width: 3.5rem;
+  fill: none;
+  stroke: #7a8d82;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.stars .earned {
+  fill: var(--mustard);
+  stroke: var(--ink);
+}
+
+.rewards {
+  margin-top: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 1rem;
+  background: #fdf3da;
+}
+
+.rewards li {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.rewards strong {
+  flex: none;
+}
+
+.rewards p {
+  margin-top: 0.375rem;
+  padding-top: 0.375rem;
+  border-top: 2px dotted #b98a2c;
+  font-weight: 700;
+}
+
+.nothing {
+  margin-top: 0.75rem;
+}
+
+/* The last Level of a Course. */
+.course-cleared {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  color: #fff;
+  background: var(--brand);
+}
+
+.course-cleared h3 {
+  font-size: 1.25rem;
+  color: #fff;
+}
+
+.course-cleared p {
+  font-weight: 600;
+}
+
+/* In Endless, the Wave and the Score so far. */
+.run {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.25rem 0.75rem 0.375rem;
+  border-radius: 1rem;
+  background: var(--panel);
+}
+
+.run div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+}
+
+.run dd {
+  font-size: 1rem;
+}
+
+/* Good news, unlike the other notices. */
+.added {
+  background: var(--good);
+}
+
+.reward {
+  margin-top: 0.75rem;
+  font-weight: 700;
+  color: var(--good);
+}
+
+dialog dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.25rem, 1fr));
+  margin: 0.75rem 0 0;
+}
+
+dt {
+  font-size: 0.875rem;
+}
+
+dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* With large text on a phone, only one list of the Targets fits before the first drag, and less around it. */
+.hud {
+  container-type: inline-size;
+}
+
+@container (max-width: 12rem) {
+  .intro h2,
+  .intro .targets li {
+    font-size: 1rem;
+  }
+
+  .intro .targets,
+  .intro > div {
+    gap: 0.25rem;
+  }
+
+  .intro .targets li {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 0 0.5rem 0 0.25rem;
+  }
+
+  .intro .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .intro p {
+    font-size: 0.875rem;
+  }
+}
+
+@container (max-width: 17rem) {
+  .hud .time {
+    flex: 1;
+  }
+
+  .hud .progress {
+    flex: 1 0 100%;
+    order: 1;
+  }
+
+  .hud .targets {
+    order: 2;
+  }
+
+  /* At the bottom, because all of it at the top would cover the hole. */
+  .lower {
+    position: absolute;
+    top: calc(100dvh - max(0.5rem, env(safe-area-inset-top)) - max(0.5rem, env(safe-area-inset-bottom)));
+    right: var(--right);
+    left: var(--left);
+    display: flex;
+    flex-flow: inherit;
+    gap: 0.375rem 0.5rem;
+    align-items: center;
+    translate: 0 -100%;
+  }
+
+  .notices {
+    position: static;
+    flex: 1 0 100%;
+  }
+
+  .notices:empty {
+    display: none;
+  }
+
+  .notices .bell {
+    max-width: 100%;
+  }
+
+  .hud .targets li {
+    padding-block: 0;
+    font-size: 1rem;
+  }
+
+  .hud .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  /* A warning takes the place of the Targets while it lasts, because there isn’t room for both. */
+  .hud:has(.notices > *) .targets {
+    display: none;
+  }
+
+  .hud:has(+ .intro) .targets,
+  .hud:has(+ .intro) .run {
+    display: none;
+  }
+}
+
+main:has(.details) .intro {
+  bottom: 3rem;
+}
+
+/* A phone on its side has little height, so everything stays beside the hole instead of above or below it. */
+@media (orientation: landscape) and (max-height: 32rem) {
+  .hud {
+    max-width: none;
+  }
+
+  .hud .progress {
+    flex: 0 1 13.5rem;
+  }
+
+  .hud .targets {
+    flex: 0 1 auto;
+    order: 1;
+  }
+
+  .hud .combo {
+    order: 2;
+  }
+
+  /* Below the hole, because after everything else they would cover it. */
+  .notices {
+    top: calc(100dvh - max(0.5rem, env(safe-area-inset-top)) - max(0.5rem, env(safe-area-inset-bottom)));
+    translate: 0 -100%;
+  }
+
+  .hud .time {
+    margin-inline-end: auto;
+  }
+
+  /* There is room for only one list of the Targets, and with large text only across the whole screen. */
+  .hud:has(+ .intro) .targets {
+    display: none;
+  }
+
+  .intro {
+    inset-inline: var(--left) var(--right);
+  }
+
+  .intro > div {
+    gap: 0.25rem;
+    max-width: min(17rem, 34vw);
+    margin-inline: 0 auto;
+  }
+
+  .intro .targets {
+    gap: 0.25rem;
+  }
+
+  .intro .targets li {
+    padding-block: 0;
+    font-size: 1rem;
+  }
+
+  .intro .icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  /* Even so it can be too tall, and then it scrolls instead of passing drags on. */
+  @container (max-width: 34rem) {
+    .hud .progress {
+      flex: 1 1 5rem;
+    }
+
+    /* At the bottom, because all of it at the top would cover the hole. */
+    .lower {
+      position: absolute;
+      top: calc(100dvh - max(0.5rem, env(safe-area-inset-top)) - max(0.5rem, env(safe-area-inset-bottom)));
+      right: var(--right);
+      left: var(--left);
+      display: flex;
+      flex-flow: row wrap;
+      gap: 0.375rem 0.5rem;
+      align-items: center;
+      translate: 0 -100%;
+    }
+
+    .notices {
+      position: static;
+      translate: none;
+      flex: 1 0 100%;
+    }
+
+    .notices:empty {
+      display: none;
+    }
+
+    .notices .bell {
+      max-width: 100%;
+    }
+
+    /* They share their rows, or two Power-ups would lie over the hole. */
+    .hud .targets {
+      display: contents;
+    }
+
+    .effects {
+      flex: 0 1 auto;
+    }
+
+    .hud .targets li {
+      padding-block: 0;
+      font-size: 1rem;
+    }
+
+    .hud .icon {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    /* A warning takes the place of the Targets while it lasts, because there isn’t room for both. */
+    .hud:has(.notices > *) .targets {
+      display: none;
+    }
+
+    .hud:has(+ .intro) .run {
+      display: none;
+    }
+
+    .intro > div {
+      max-width: 100%;
+      max-height: calc(100dvh - 4.25rem);
+      overflow-y: auto;
+      pointer-events: auto;
+    }
+
+    .intro p {
+      font-size: 0.875rem;
+    }
+  }
+
+  dialog {
+    width: min(30rem, calc(100% - 2rem));
+    padding: 1rem 1.5rem;
+  }
+
+  .buttons {
+    grid-auto-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 0.75rem;
+  }
+}
+
+/* The left-handed layout is the mirror image. */
+[data-hand='left'] {
+  .hud {
+    flex-direction: row-reverse;
+  }
+
+  /* These keep their order, which means something with Sorting. */
+  .hud .targets,
+  .effects {
+    justify-content: flex-end;
+  }
+
+  @media (orientation: landscape) and (max-height: 32rem) {
+    .hud .time {
+      margin-inline: auto 0;
+    }
+
+    .lower {
+      justify-content: flex-end;
+    }
+
+    .intro > div {
+      margin-inline: auto 0;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Noshwick",
+  "short_name": "Noshwick",
+  "description": "Steer a hungry hole through 18 Worlds and swallow everything, from litter bins to skyscrapers. Free to play in your browser, with no adverts and no account.",
+  "lang": "en-GB",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#d9ecd9",
+  "theme_color": "#d9ecd9",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-monochrome-512.png", "sizes": "512x512", "type": "image/png", "purpose": "monochrome" }
+  ],
+  "screenshots": [
+    { "src": "/screenshots/wide.webp", "sizes": "1280x720", "type": "image/webp", "form_factor": "wide", "label": "The hole in the City, with what it can swallow around it" },
+    { "src": "/screenshots/narrow.webp", "sizes": "720x1280", "type": "image/webp", "form_factor": "narrow", "label": "The hole on the Farmyard, on a phone" }
+  ]
+}

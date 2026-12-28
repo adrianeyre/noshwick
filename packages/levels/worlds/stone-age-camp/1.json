@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "world": "stone age camp",
+  "seed": 551,
+  "timeLimit": 90,
+  "tierMass": [9],
+  "objects": {
+    "boulder small": { "shape": "cylinder", "size": [1.2, 1, 1.2], "material": "stone" },
+    "boulder medium": { "shape": "box", "size": [1.8, 1.55, 1.55], "material": "stone" },
+    "hide tent": { "shape": "cylinder", "size": [3.1, 3.42, 3.1], "material": "soft" },
+    "campfire": { "shape": "box", "size": [1.9, 1.4, 1.4], "material": "stone" },
+    "spear rack": { "shape": "box", "size": [1.9, 2.2, 1.1], "material": "wood" },
+    "wolf": { "shape": "box", "size": [0.62, 1.6, 2], "material": "soft" },
+    "berry basket": { "shape": "cylinder", "size": [0.92, 0.8, 0.92], "material": "soft" },
+    "grain pot": { "shape": "cylinder", "size": [0.94, 1.08, 0.94], "material": "stone" },
+    "toadstool": { "shape": "cylinder", "size": [1, 0.95, 1], "material": "soft" },
+    "skin drum": { "shape": "cylinder", "size": [0.88, 1, 0.88], "material": "wood" },
+    "duck": { "shape": "box", "size": [0.6, 0.85, 1], "material": "soft" },
+    "mammoth bone": { "shape": "box", "size": [1.2, 0.3, 0.46], "material": "plastic" },
+    "flint axe": { "shape": "box", "size": [0.8, 1.2, 0.52], "material": "stone" }
+  },
+  "targets": ["boulder small", "boulder medium"],
+  "powerUps": [
+    { "type": "magnet", "x": 0, "z": -12.5 }
+  ],
+  "specialRules": [
+    { "type": "sorting", "penalty": 3 }
+  ],
+  "layout": {
+    "width": 38,
+    "depth": 34,
+    "ground": {
+      "surface": "meadow",
+      "areas": [
+        { "surface": "earth", "x": 0, "z": 2, "width": 14, "depth": 12 }
+      ]
+    },
+    "placements": [
+      { "kind": "boulder small", "x": 5.5, "z": 0, "turn": 90 },
+      { "kind": "boulder small", "x": 0, "z": -5.5, "turn": 180 },
+      { "kind": "boulder small", "x": -5.5, "z": 0, "turn": 270 },
+      { "kind": "boulder medium", "x": -10, "z": -8, "turn": 15 },
+      { "kind": "boulder medium", "x": 10, "z": -8, "turn": -15 },
+      { "kind": "hide tent", "x": -12, "z": 8, "turn": 40 },
+      { "kind": "hide tent", "x": 12, "z": 8, "turn": -40 },
+      { "kind": "campfire", "x": 0, "z": 7 },
+      { "kind": "spear rack", "x": -5, "z": 12.4, "turn": 20 },
+      { "kind": "wolf", "x": 14, "z": -2, "turn": -60 },
+      { "kind": "berry basket", "x": 2.26, "z": 9.26, "turn": 45 },
+      { "kind": "grain pot", "x": 1.6, "z": 4.23, "turn": 150 },
+      { "kind": "berry basket", "x": -3.09, "z": 6.17, "turn": 255 },
+      { "kind": "grain pot", "x": 0, "z": 10.2, "turn": 0 },
+      { "kind": "toadstool", "x": -13.45, "z": -12.35, "turn": -132 },
+      { "kind": "toadstool", "x": 3.12, "z": -0.13, "turn": 157 },
+      { "kind": "toadstool", "x": -8.27, "z": 4.15, "turn": -169 },
+      { "kind": "toadstool", "x": 11.13, "z": -10.4, "turn": -63 },
+      { "kind": "toadstool", "x": -5.06, "z": 2.78, "turn": -178 },
+      { "kind": "grain pot", "x": -2.09, "z": -11.65, "turn": 40 },
+      { "kind": "grain pot", "x": -10.95, "z": -9.85, "turn": -26 },
+      { "kind": "grain pot", "x": -13.67, "z": -7.29, "turn": -24 },
+      { "kind": "grain pot", "x": 5.89, "z": -8.98, "turn": 135 },
+      { "kind": "grain pot", "x": -4.81, "z": -6.3, "turn": 148 },
+      { "kind": "berry basket", "x": 15.86, "z": -5.95, "turn": -171 },
+      { "kind": "berry basket", "x": -9.23, "z": 12.56, "turn": 108 },
+      { "kind": "berry basket", "x": -8.4, "z": -11.68, "turn": -15 },
+      { "kind": "berry basket", "x": 10.42, "z": -4.96, "turn": 34 },
+      { "kind": "berry basket", "x": 8.79, "z": -10.09, "turn": -89 },
+      { "kind": "skin drum", "x": -5.15, "z": -9.58, "turn": -153 },
+      { "kind": "skin drum", "x": 8.69, "z": 7.92, "turn": 154 },
+      { "kind": "skin drum", "x": 8.41, "z": 0.83, "turn": 138 },
+      { "kind": "duck", "x": 2.42, "z": -9.04, "turn": -115 },
+      { "kind": "duck", "x": -5.68, "z": 9.37, "turn": 55 },
+      { "kind": "mammoth bone", "x": -1.24, "z": -7.32, "turn": -61 },
+      { "kind": "mammoth bone", "x": 8.55, "z": -5.53, "turn": 169 },
+      { "kind": "mammoth bone", "x": 11.67, "z": -1.08, "turn": 34 },
+      { "kind": "mammoth bone", "x": 4.4, "z": -7.14, "turn": -29 },
+      { "kind": "mammoth bone", "x": -4.13, "z": -3.38, "turn": 116 },
+      { "kind": "mammoth bone", "x": 5.25, "z": -5.6, "turn": -156 },
+      { "kind": "flint axe", "x": -2.79, "z": -0.44, "turn": -25 },
+      { "kind": "flint axe", "x": -15.55, "z": 12.47, "turn": 101 },
+      { "kind": "flint axe", "x": -3.37, "z": -10.26, "turn": 2 },
+      { "kind": "flint axe", "x": 14.2, "z": 3.81, "turn": -18 },
+      { "kind": "flint axe", "x": 10.15, "z": -13.19, "turn": -161 }
+    ],
+    "scenery": [
+      { "kind": "camp cliff", "x": -17.6, "z": -19 },
+      { "kind": "camp cliff", "x": -8.8, "z": -19 },
+      { "kind": "camp cliff", "x": 0, "z": -19 },
+      { "kind": "camp cliff", "x": 8.8, "z": -19 },
+      { "kind": "camp cliff", "x": 17.6, "z": -19 }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@noshwick/release",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Works out the next version from the commits on main, and publishes it.",
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "devDependencies": {
+    "@semantic-release/commit-analyzer": "14.0.0",
+    "@semantic-release/release-notes-generator": "15.0.1",
+    "conventional-changelog-conventionalcommits": "10.4.3",
+    "semantic-release": "26.0.3"
+  }
+}

@@ -1,0 +1,10 @@
+name: Set up pnpm and Node
+description: Installs the pinned pnpm and Node versions, then the workspace's packages.
+runs:
+  using: composite
+  steps:
+    # The versions come from package.json and .nvmrc.
+    - uses: pnpm/setup@v3
+      with:
+        cache: true
+        require-lockfile: true

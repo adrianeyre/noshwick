@@ -1,0 +1,381 @@
+name: CI
+
+# Checks every pull request and every commit on main, with as much as possible at the same time. On main, Vercel builds the
+# site meanwhile, where nobody sees it. Once every check has passed, the version is released, that build goes live at
+# https://noshwick.adrianeyre.co.uk and it is smoke tested.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# A new commit replaces a pull request's running checks. Runs on main queue instead,
+# so a deployment is never interrupted and an older build never replaces a newer one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  # A pull request is checked out as its merge into main, whose first parent is main itself.
+  BOT_SINCE: ${{ github.event_name == 'pull_request' && '--since HEAD^1' || '' }}
+  BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+  VERCEL_CLI: 69.10.0
+
+jobs:
+  static:
+    name: Lint and typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: &without-models
+          fetch-depth: 2
+          # The models and pictures are nearly all of the repository, and these jobs don't read them.
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.glb
+            !*.jpg
+      - uses: ./.github/actions/setup
+      - run: pnpm lint
+      - run: pnpm typecheck
+
+  unit:
+    name: Vitest (${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1/2, 2/2]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm test --shard=${{ matrix.shard }}
+
+  build:
+    name: Build and sizes
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      # Fails if a model has no record, collision shape or level of detail, or if it or its textures are too large.
+      - run: pnpm models:check
+      # Fails if a World is too large to download, and shows on the summary page how each one has changed.
+      - name: Check the size of every World
+        run: |
+          git fetch --quiet --no-tags --depth=1 origin "$BASE" || true
+          pnpm worlds:check "$BASE"
+      - run: pnpm build
+      # Built the same way, so that the next step can say what has changed. Without it, the check still works.
+      - name: Build the version before
+        run: |
+          before="$RUNNER_TEMP/before"
+          git worktree add --detach "$before" "$BASE" \
+            && pnpm --dir "$before" install --frozen-lockfile \
+            && pnpm --dir "$before" --filter @noshwick/web build \
+            || echo "::warning title=First load::The version before could not be built, so there is nothing to compare with"
+      # Fails if what everybody downloads, besides Worlds and the Avatar, is too large. The report is on the summary page.
+      - name: Check the size of the first load
+        run: pnpm first-load:check "$RUNNER_TEMP/before/apps/web/dist"
+      # Fails if the site is too large for its host, or has too many files. The report has the size of each World's Levels too.
+      - name: Check the size of the whole site
+        run: pnpm site:check
+
+  # The Bot plays the Levels that a pull request affects, and every Level on main, except those whose runs are recorded in
+  # packages/levels/bot-runs.json, or that it has beaten in CI before, and that nothing has changed since. This job counts
+  # what is left, the next ones share it, and the last one reports.
+  bot-plan:
+    name: Bot (plan)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      shares: ${{ steps.plan.outputs.shares }}
+    steps:
+      - uses: actions/checkout@v7
+        with: *without-models
+      - uses: ./.github/actions/setup
+      # A pull request can read what main has saved, but main never reads what a pull request has.
+      - uses: actions/cache/restore@v6
+        with:
+          path: bot-known.json
+          key: bot-known-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: bot-known-
+      - id: plan
+        run: |
+          test -f bot-known.json || echo '{}' > bot-known.json
+          pnpm bot:check $BOT_SINCE --known bot-known.json --plan
+      # Every job must start from the same file, and a newer one may be saved while they run.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bot-known
+          path: bot-known.json
+          retention-days: 1
+
+  # Speed only changes how long this takes, never the results.
+  bot-play:
+    name: Bot (${{ matrix.share }})
+    needs: bot-plan
+    runs-on: ubuntu-latest
+    # All 1,800 Levels take 16 jobs about 22 minutes, which happens when the simulation changes and nobody recorded the new runs.
+    timeout-minutes: 35
+    strategy:
+      # The report should list every Level that fails, and not only the first.
+      fail-fast: false
+      matrix:
+        share: ${{ fromJSON(needs.bot-plan.outputs.shares) }}
+    steps:
+      - uses: actions/checkout@v7
+        with: *without-models
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v8
+        with:
+          name: bot-known
+      - run: pnpm bot:check $BOT_SINCE --known bot-known.json --share "$SHARE" --write bot-played.json
+        env:
+          SHARE: ${{ matrix.share }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bot-played-${{ strategy.job-index }}
+          path: bot-played.json
+          retention-days: 1
+
+  # Fails unless the Bot has beaten every Level that it should have, whichever job played it. The report is on the run's summary page.
+  bot:
+    name: Bot
+    needs: [bot-plan, bot-play]
+    if: ${{ !cancelled() && needs.bot-plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with: *without-models
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v8
+        with:
+          name: bot-known
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: bot-played-*
+          path: bot-played
+      - run: |
+          played=()
+          while read -r file; do played+=(--played "$file"); done < <(find bot-played -name '*.json')
+          pnpm bot:check $BOT_SINCE --known bot-known.json "${played[@]}"
+      # Also when a Level failed, so that a fix only has to prove that one.
+      - uses: actions/cache/save@v6
+        if: ${{ !cancelled() }}
+        with:
+          path: bot-known.json
+          key: bot-known-${{ github.run_id }}-${{ github.run_attempt }}
+      # For whoever has to record new runs: every run that is known by now.
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: bot-runs
+          path: bot-known.json
+          retention-days: 7
+
+  # Plays a few of the recorded Levels again, so that nobody has to trust the file.
+  bot-audit:
+    name: Bot (audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: *without-models
+      - uses: ./.github/actions/setup
+      - run: pnpm bot:check --audit 8
+
+  e2e:
+    name: Playwright (${{ matrix.project }} ${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # Chromium runs every test, and the others only what a player can't do without.
+        include:
+          - { project: chromium, shard: 1/8 }
+          - { project: chromium, shard: 2/8 }
+          - { project: chromium, shard: 3/8 }
+          - { project: chromium, shard: 4/8 }
+          - { project: chromium, shard: 5/8 }
+          - { project: chromium, shard: 6/8 }
+          - { project: chromium, shard: 7/8 }
+          - { project: chromium, shard: 8/8 }
+          - { project: firefox, shard: 1/3 }
+          - { project: firefox, shard: 2/3 }
+          - { project: firefox, shard: 3/3 }
+          - { project: webkit, shard: 1/3 }
+          - { project: webkit, shard: 2/3 }
+          - { project: webkit, shard: 3/3 }
+          - { project: phone, shard: 1/3 }
+          - { project: phone, shard: 2/3 }
+          - { project: phone, shard: 3/3 }
+          - { project: editor, shard: 1/1 }
+    # Has the browsers and all that they need, because Ubuntu's own servers sometimes take minutes to send that. The version
+    # must be that of @playwright/test: with any other, no browser is found and the tests fail at once.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --ipc=host
+    env:
+      # Firefox refuses to start in a home that belongs to somebody else.
+      HOME: /root
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      # Quicker than waiting for another job to build it and send 1.6 GB.
+      - run: pnpm --filter @noshwick/web build
+      # Firefox on Linux has no WebGL without a display, even headless.
+      - run: ${{ matrix.project == 'firefox' && 'xvfb-run --auto-servernum' || '' }} pnpm test:e2e --project=${{ matrix.project }} --shard=${{ matrix.shard }}
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+      - name: Upload traces and screenshots
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-${{ matrix.project }}-${{ strategy.job-index }}
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
+          retention-days: 7
+
+  # One check that summarises the rest, so branch protection needs only this name.
+  ci:
+    name: CI
+    if: ${{ always() }}
+    needs: [static, unit, build, bot, bot-audit, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Every check passed
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}
+        run: exit 1
+
+  # Has Vercel build the site while the checks run. It gets an address of its own, which only the project's members can open.
+  stage:
+    name: Build on Vercel
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+      notes: ${{ steps.release.outputs.notes }}
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The version depends on every commit since the last release.
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.glb
+            !*.jpg
+      - uses: ./.github/actions/setup
+      # Writes the version and the changelog into the files that Vercel builds. Nothing is published yet.
+      - name: Work out the next version
+        id: release
+        run: node release/plan.ts
+      - name: Have Vercel build it
+        id: deploy
+        # Named, so that a failed deployment fails the step although its answer goes through a pipe.
+        shell: bash
+        run: |
+          test -n "$VERCEL_TOKEN" && test -n "$VERCEL_ORG_ID" && test -n "$VERCEL_PROJECT_ID" \
+            || { echo "::error title=Vercel::Add the secrets VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID (docs/deployment)"; exit 1; }
+          mkdir hosting/release
+          cp apps/web/package.json CHANGELOG.md hosting/release/
+          echo "$GITHUB_SHA" > hosting/release/commit
+          pnpm dlx "vercel@$VERCEL_CLI" deploy hosting --prod --skip-domain --yes | tee "$RUNNER_TEMP/answer"
+          # The answer is the address alone, or JSON that has it.
+          url=$(grep --only-matching --extended-regexp 'https://[a-z0-9.-]+\.vercel\.app' "$RUNNER_TEMP/answer" | head -1)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+  # The only job that can write to the repository. It installs nothing, so no code by others runs beside its token.
+  release:
+    name: Release
+    if: ${{ needs.stage.outputs.version != '' }}
+    needs: [ci, stage]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      # Only the files that a release needs, because the models are large.
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            release
+            apps/web
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      # The plan arrives in the environment and never in the command, and is checked before it is used.
+      - run: node release/publish.ts
+        env:
+          RELEASE_VERSION: ${{ needs.stage.outputs.version }}
+          RELEASE_NOTES: ${{ needs.stage.outputs.notes }}
+          GITHUB_TOKEN: ${{ github.token }}
+
+  # Points the domain at what Vercel has built already, which takes seconds.
+  deploy:
+    name: Deploy
+    # Also when there was nothing to release, but not when that failed.
+    if: ${{ !cancelled() && needs.ci.result == 'success' && needs.stage.result == 'success' && (needs.release.result == 'success' || needs.release.result == 'skipped') }}
+    needs: [ci, stage, release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://noshwick.adrianeyre.co.uk
+    steps:
+      - run: npx --yes "vercel@$VERCEL_CLI" promote "$URL" --yes
+        env:
+          URL: ${{ needs.stage.outputs.url }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+  smoke:
+    name: Smoke test the live site
+    # Without this it would be skipped whenever the release was.
+    if: ${{ !cancelled() && needs.deploy.result == 'success' }}
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v7
+        with: *without-models
+      - uses: ./.github/actions/setup
+      # What a player can't do without, and what only the host decides.
+      - run: pnpm test:e2e --project=chromium --grep '@core|plain HTTP'
+        env:
+          BASE_URL: https://noshwick.adrianeyre.co.uk
+          EXPECTED_COMMIT: ${{ github.sha }}
+      - name: Upload traces and screenshots
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-live
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
+          retention-days: 7

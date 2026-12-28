@@ -1,0 +1,6 @@
+{
+  // No "dom" library and no ambient types, so browser and Node APIs fail to compile here.
+  // Tests have their own configuration because Vitest's types bring those APIs in.
+  "extends": "../../tsconfig.base.json",
+  "include": ["src"]
+}

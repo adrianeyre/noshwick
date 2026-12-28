@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "world": "airport",
+  "seed": 7,
+  "timeLimit": 60,
+  "tierMass": [2],
+  "objects": {
+    "case": { "shape": "box", "size": [1.1, 0.8, 0.7], "material": "plastic" },
+    "ball": { "shape": "sphere", "size": [0.9, 0.9, 0.9], "material": "soft" },
+    "bin": { "shape": "box", "size": [1.5, 1.2, 1.1], "material": "metal" }
+  },
+  "targets": ["case", "bin"],
+  "mechanics": [
+    { "type": "conveyor", "path": [[-9, -10], [9, -10], [9, -4], [-9, -4]], "closed": true, "speed": 1.2 },
+    { "type": "conveyor", "path": [[11, 10], [5, 10], [5, -4]], "speed": 1 },
+    { "type": "wind", "direction": 90, "strength": 2, "gust": 2, "calm": 4 }
+  ],
+  "layout": {
+    "width": 30,
+    "depth": 30,
+    "placements": [
+      { "kind": "case", "x": -7, "z": -10 },
+      { "kind": "case", "x": -4, "z": -10, "turn": 20 },
+      { "kind": "case", "x": -1, "z": -10, "turn": "random" },
+      { "kind": "case", "x": 2, "z": -10 },
+      { "kind": "case", "x": 10, "z": 10 },
+      { "kind": "case", "x": 7, "z": 10, "turn": 30 },
+      { "kind": "ball", "x": 2, "z": 4 },
+      { "kind": "ball", "x": -4, "z": 2 },
+      { "kind": "ball", "x": 0, "z": 6 },
+      { "kind": "bin", "x": -8, "z": 6 },
+      { "kind": "bin", "x": 10, "z": 3, "turn": 60 }
+    ]
+  }
+}
