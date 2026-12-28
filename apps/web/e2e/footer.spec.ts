@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { expect, type Page } from '@playwright/test';
 import manifest from '../package.json' with { type: 'json' };
 import { test } from './drawn-small.ts';
 
 const footer = (page: Page) => page.getByRole('contentinfo');
+/** Without spaces, and without what only screen readers say about links. */
+const joined = (text: string) => text.replaceAll(', opens in a new tab', '').replaceAll(/\s/g, '');
 const DIALOGS = [
   [/^Version .*\(changelog\)$/, 'Changelog'],
   ['Privacy Policy', 'Privacy Policy'],
@@ -36,6 +39,23 @@ test('each item of the footer opens its own dialog, which gives the focus back',
     await expect(dialog).toHaveCount(0);
   }
   /* oxlint-enable no-await-in-loop */
+});
+
+test('the version opens everything that CHANGELOG.md says', async ({ page }) => {
+  test.slow();
+  await page.goto('/');
+  await footer(page).getByRole('button', { name: /^Version / }).click();
+  const dialog = page.getByRole('dialog', { name: 'Changelog' });
+  await expect(dialog.getByRole('heading', { level: 3 }).first()).toContainText(manifest.version);
+
+  // Without the marks of Markdown, the addresses of links and the file's own title, every word must be there in the same order.
+  const words = readFileSync(new URL('../../../CHANGELOG.md', import.meta.url), 'utf8')
+    .replace(/^# Changelog$/m, '')
+    .replaceAll(/\]\([^)]*\)/g, '')
+    .replaceAll(/^\s*(?:#+|[*-]) /gm, '')
+    .replaceAll(/\*\*|[[`]/g, '');
+  const shown = (await dialog.locator('section').allTextContents()).join('');
+  expect(joined(shown)).toBe(joined(words));
 });
 
 test('a link at the top skips to the main content', async ({ page }) => {

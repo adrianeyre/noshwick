@@ -38,6 +38,18 @@ describe('the changelog', () => {
     expect(releases[1]!.groups).toEqual([{ title: 'Bug fixes', changes: [[{ words: 'one' }], [{ words: 'two' }]] }]);
   });
 
+  test('keeps the whole of a change that goes on over several lines', () => {
+    // As semantic-release writes the "BREAKING CHANGE:" of a commit that has more than one line.
+    const [release] = readChangelog(
+      ['## 1.0.0 (2027-01-01)', '', '### ⚠ BREAKING CHANGES', '', '* Saves start again,', '  because **Levels** changed.', '', '  Export yours first:', '  - open Settings', '    - press Export', '', '### Features', '', '* new saves'].join('\n'),
+    );
+
+    expect(release!.groups.map(({ changes }) => changes.map((change) => change.map(({ words }) => words).join('')))).toEqual([
+      ['Saves start again, because Levels changed. Export yours first:', 'open Settings', 'press Export'],
+      ['new saves'],
+    ]);
+  });
+
   test('links only to safe addresses, and shows anything else as it is', () => {
     expect(readLine('[here](javascript:alert) <b>x</b>')).toEqual([{ words: '[here](javascript:alert) <b>x</b>' }]);
   });

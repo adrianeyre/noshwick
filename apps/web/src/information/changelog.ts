@@ -31,18 +31,26 @@ export function readLine(line: string): Line {
   return pieces;
 }
 
-/** Reads CHANGELOG.md, with the newest release first. A line that belongs to no release or group is left out. */
+/**
+ * Reads CHANGELOG.md, with the newest release first. A change can go on over several lines, and can have a list of its own,
+ * whose items become changes too. A line that belongs to no release or group is left out.
+ */
 export function readChangelog(markdown: string): readonly Release[] {
-  const releases: { title: Line; groups: { title: string; changes: Line[] }[] }[] = [];
+  const releases: { title: string; groups: { title: string; changes: string[] }[] }[] = [];
   for (const line of markdown.split('\n')) {
-    const [, marks, words] = /^(#{1,3}|[*-]) +(.+?)\s*$/.exec(line) ?? [];
-    if (!marks || !words) continue;
+    const [, marks, words] = /^(?:(#{1,3}|\s*[*-]) +)?(.+?)\s*$/.exec(line) ?? [];
+    if (!words?.trim()) continue;
     const release = releases.at(-1);
+    const changes = release?.groups.at(-1)?.changes;
     // semantic-release gives a release one mark if it is a major or minor one, and the file's own title has no number.
-    if (marks !== '###' && marks.startsWith('#')) {
-      if (/\d+\.\d+\.\d+/.test(words)) releases.push({ title: readLine(words), groups: [] });
+    if (marks === '#' || marks === '##') {
+      if (/\d+\.\d+\.\d+/.test(words)) releases.push({ title: words, groups: [] });
     } else if (marks === '###') release?.groups.push({ title: words, changes: [] });
-    else release?.groups.at(-1)?.changes.push(readLine(words));
+    else if (marks || !changes?.length) changes?.push(words.trim());
+    else changes.push(`${changes.pop()} ${words.trim()}`);
   }
-  return releases;
+  return releases.map(({ title, groups }) => ({
+    title: readLine(title),
+    groups: groups.map((group) => ({ title: group.title, changes: group.changes.map(readLine) })),
+  }));
 }
