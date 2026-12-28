@@ -1,0 +1,9 @@
+{
+  "category": "small",
+  "build": "model.py",
+  "collision": { "shape": "box", "size": [0.8, 1.2, 1.25] },
+  "idle": "rumble",
+  "source": "model.py",
+  "author": "Claude Code, for Noshwick",
+  "licence": "original"
+}

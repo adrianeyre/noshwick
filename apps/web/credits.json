@@ -1,0 +1,71 @@
+{
+  "typefaces": [
+    {
+      "name": "Caprasimo",
+      "author": "The Caprasimo Project Authors",
+      "source": "https://github.com/docrepair-fonts/caprasimo-fonts",
+      "licence": "SIL Open Font License 1.1",
+      "text": "caprasimo.txt"
+    },
+    {
+      "name": "Figtree",
+      "author": "The Figtree Project Authors",
+      "source": "https://github.com/erikdkennedy/figtree",
+      "licence": "SIL Open Font License 1.1",
+      "text": "figtree.txt"
+    }
+  ],
+  "missingLicences": {
+    "@react-three/fiber": "react-three-fiber.txt"
+  },
+  "copiedCode": [
+    {
+      "name": "Stageshow",
+      "source": "https://github.com/benjitaylor/skills",
+      "licence": "MIT",
+      "text": "stageshow.txt"
+    }
+  ],
+  "insideLibraries": [
+    {
+      "name": "Basis Universal transcoder",
+      "inside": "three",
+      "file": "examples/jsm/libs/basis/basis_transcoder",
+      "source": "https://github.com/BinomialLLC/basis_universal",
+      "licence": "Apache-2.0",
+      "text": "basis-universal.txt"
+    },
+    {
+      "name": "ktx-parse",
+      "inside": "three",
+      "file": "examples/jsm/libs/ktx-parse.module",
+      "source": "https://github.com/donmccurdy/KTX-Parse",
+      "licence": "MIT",
+      "text": "ktx-parse.txt"
+    },
+    {
+      "name": "meshoptimizer",
+      "inside": "three",
+      "file": "examples/jsm/libs/meshopt_decoder.module",
+      "source": "https://github.com/zeux/meshoptimizer",
+      "licence": "MIT",
+      "text": "meshoptimizer.txt"
+    },
+    {
+      "name": "zstddec",
+      "inside": "three",
+      "file": "examples/jsm/libs/zstddec.module",
+      "source": "https://github.com/donmccurdy/zstddec",
+      "licence": "MIT",
+      "text": "zstddec.txt"
+    },
+    {
+      "name": "Zstandard",
+      "inside": "three",
+      "file": "examples/jsm/libs/zstddec.module",
+      "source": "https://github.com/facebook/zstd",
+      "licence": "BSD-3-Clause",
+      "text": "zstandard.txt"
+    }
+  ]
+}

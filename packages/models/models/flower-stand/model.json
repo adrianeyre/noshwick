@@ -1,0 +1,9 @@
+{
+  "category": "large",
+  "build": "model.py",
+  "collision": { "shape": "box", "size": [1.9, 1.9, 1.4] },
+  "idle": "sway",
+  "source": "model.py",
+  "author": "Claude Code, for Noshwick",
+  "licence": "original"
+}

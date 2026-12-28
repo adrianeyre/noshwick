@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-editor/
+coverage/
+bot-known.json
+bot-played*
+test-results/
+playwright-report/
+*.tsbuildinfo
+.DS_Store
+__pycache__/
+.vercel/

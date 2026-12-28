@@ -1,0 +1,8 @@
+{
+  "category": "small",
+  "build": "model.py",
+  "collision": { "shape": "cylinder", "size": [1.02, 1.14, 1.02] },
+  "source": "model.py",
+  "author": "Claude Code, for Noshwick",
+  "licence": "original"
+}

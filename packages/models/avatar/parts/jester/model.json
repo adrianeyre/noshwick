@@ -1,0 +1,14 @@
+{
+  "kind": "outfit",
+  "source": "part.py",
+  "author": "Claude Code, for Noshwick",
+  "licence": "original",
+  "includes": [
+    {
+      "name": "The loose suit around the base mesh, its skeleton and weights",
+      "source": "https://github.com/makehumancommunity/makehuman",
+      "author": "The MakeHuman team",
+      "licence": "CC0-1.0"
+    }
+  ]
+}

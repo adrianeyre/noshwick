@@ -1,0 +1,27 @@
+{
+  "small": {
+    "high": { "triangles": 12000, "texture": 1024, "kilobytes": 1200 },
+    "medium": { "triangles": 4000, "texture": 512, "kilobytes": 350 },
+    "low": { "triangles": 1000, "texture": 256, "kilobytes": 100 }
+  },
+  "large": {
+    "high": { "triangles": 45000, "texture": 2048, "kilobytes": 4000 },
+    "medium": { "triangles": 15000, "texture": 1024, "kilobytes": 1200 },
+    "low": { "triangles": 4000, "texture": 512, "kilobytes": 350 }
+  },
+  "landmark": {
+    "high": { "triangles": 120000, "texture": 3072, "kilobytes": 12000 },
+    "medium": { "triangles": 40000, "texture": 2048, "kilobytes": 4000 },
+    "low": { "triangles": 10000, "texture": 1024, "kilobytes": 1200 }
+  },
+  "avatar": {
+    "high": { "triangles": 60000, "texture": 2048, "kilobytes": 6000 },
+    "medium": { "triangles": 20000, "texture": 1024, "kilobytes": 2000 },
+    "low": { "triangles": 6000, "texture": 512, "kilobytes": 600 }
+  },
+  "held": {
+    "high": { "triangles": 4000, "texture": 512, "kilobytes": 300 },
+    "medium": { "triangles": 1500, "texture": 256, "kilobytes": 110 },
+    "low": { "triangles": 500, "texture": 128, "kilobytes": 40 }
+  }
+}

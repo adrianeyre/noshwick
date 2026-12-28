@@ -1,0 +1,107 @@
+=== Node on macOS (arm64)
+Device: Node v26.15.1, darwin arm64, Apple M5 Max
+Session: town, seed 1, 60 s, hashed every 10 s
+
+standard build
+  hashes      b108c0b7 e9caa507 31fe82c3 90e8c1e3 bab95e62 13707bef
+  repeat run  identical
+  swallowed   95, Tier 5
+  speed       74x, 80x real time
+  slowest     24.4 ms, 0.7 ms for one step
+
+deterministic build
+  hashes      b108c0b7 e9caa507 31fe82c3 90e8c1e3 bab95e62 13707bef
+  repeat run  identical
+  swallowed   95, Tier 5
+  speed       70x, 77x real time
+  slowest     23.8 ms, 0.7 ms for one step
+
+=== Node on Linux (x64, emulated, so its speed means little)
+Device: Node v26.15.1, linux x64, VirtualApple @ 2.50GHz
+Session: town, seed 1, 60 s, hashed every 10 s
+
+standard build
+  hashes      b108c0b7 e9caa507 31fe82c3 90e8c1e3 bab95e62 13707bef
+  repeat run  identical
+  swallowed   95, Tier 5
+  speed       28x, 32x real time
+  slowest     106.1 ms, 3.9 ms for one step
+
+deterministic build
+  hashes      b108c0b7 e9caa507 31fe82c3 90e8c1e3 bab95e62 13707bef
+  repeat run  identical
+  swallowed   95, Tier 5
+  speed       28x, 31x real time
+  slowest     74.2 ms, 3.4 ms for one step
+
+=== Desktop Chrome
+Device: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36
+Session: town, seed 1, 60 s, hashed every 10 s
+
+standard build
+  hashes      b108c0b7 e9caa507 31fe82c3 90e8c1e3 bab95e62 13707bef
+  repeat run  identical
+  swallowed   95, Tier 5
+  speed       75x, 83x real time
+  slowest     25.6 ms, 1.1 ms for one step
+
+deterministic build
+  hashes      b108c0b7 e9caa507 31fe82c3 90e8c1e3 bab95e62 13707bef
+  repeat run  identical
+  swallowed   95, Tier 5
+  speed       72x, 78x real time
+  slowest     23.9 ms, 0.8 ms for one step
+
+=== Desktop WebKit (Playwright)
+Device: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+Session: town, seed 1, 60 s, hashed every 10 s
+
+standard build
+  hashes      b108c0b7 e9caa507 31fe82c3 90e8c1e3 bab95e62 13707bef
+  repeat run  identical
+  swallowed   95, Tier 5
+  speed       78x, 82x real time
+  slowest     9.0 ms, 1.0 ms for one step
+
+deterministic build
+  hashes      b108c0b7 e9caa507 31fe82c3 90e8c1e3 bab95e62 13707bef
+  repeat run  identical
+  swallowed   95, Tier 5
+  speed       72x, 76x real time
+  slowest     8.0 ms, 1.0 ms for one step
+
+=== Firefox on Linux (arm64, in a container)
+Device: Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0
+Session: town, seed 1, 60 s, hashed every 10 s
+
+standard build
+  hashes      b108c0b7 e9caa507 31fe82c3 90e8c1e3 bab95e62 13707bef
+  repeat run  identical
+  swallowed   95, Tier 5
+  speed       64x, 72x real time
+  slowest     2.0 ms, 2.0 ms for one step
+
+deterministic build
+  hashes      b108c0b7 e9caa507 31fe82c3 90e8c1e3 bab95e62 13707bef
+  repeat run  identical
+  swallowed   95, Tier 5
+  speed       61x, 67x real time
+  slowest     2.0 ms, 2.0 ms for one step
+
+=== Safari in the iOS Simulator, iPhone 17e. Not a real phone: it runs on the Mac's processor
+Device: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+Session: town, seed 1, 60 s, hashed every 10 s
+
+standard build
+  hashes      b108c0b7 e9caa507 31fe82c3 90e8c1e3 bab95e62 13707bef
+  repeat run  identical
+  swallowed   95, Tier 5
+  speed       68x, 74x real time
+  slowest     9.0 ms, 1.0 ms for one step
+
+deterministic build
+  hashes      b108c0b7 e9caa507 31fe82c3 90e8c1e3 bab95e62 13707bef
+  repeat run  identical
+  swallowed   95, Tier 5
+  speed       68x, 71x real time
+  slowest     8.0 ms, 1.0 ms for one step

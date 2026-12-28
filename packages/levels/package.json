@@ -1,0 +1,31 @@
+{
+  "name": "@noshwick/levels",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Every Level, as data, with the checks that they must pass.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./daily": "./src/daily.ts",
+    "./endless": "./src/endless.ts",
+    "./map": "./src/map.ts",
+    "./worlds": "./src/worlds.ts",
+    "./assets": "./src/assets.ts",
+    "./pack": "./src/pack.ts",
+    "./player": "./src/player/index.ts",
+    "./player-check": "./src/player/check.ts",
+    "./starters": "./src/player/starters.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json",
+    "bot": "node scripts/bot.ts",
+    "levels:generate": "node scripts/generate.ts",
+    "kinds:collect": "node scripts/kinds.ts",
+    "worlds:check": "node scripts/worlds.ts",
+    "bot:check": "node scripts/check-levels.ts"
+  },
+  "dependencies": {
+    "@noshwick/models": "workspace:*",
+    "@noshwick/simulation": "workspace:*"
+  }
+}

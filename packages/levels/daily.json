@@ -1,0 +1,324 @@
+[
+  { "level": "city/1" },
+  { "level": "farmyard/1" },
+  { "level": "school/1" },
+  { "level": "supermarket/1" },
+  { "level": "kitchen/1" },
+  { "level": "bedroom/1" },
+  { "level": "garden/1" },
+  { "level": "building-site/1" },
+  { "level": "airport/1" },
+  { "level": "harbour/1" },
+  { "level": "sushi-bar/1" },
+  { "level": "arctic/1" },
+  { "level": "stone-age-camp/1" },
+  { "level": "robot-factory/1" },
+  { "level": "ancient-egypt/1" },
+  { "level": "beach/1" },
+  { "level": "haunted-house/1" },
+  { "level": "coral-reef/1" },
+  {
+    "level": "city/5",
+    "changes": { "targets": ["cafe table", "street tree"], "timeLimit": 80 }
+  },
+  {
+    "level": "farmyard/2",
+    "changes": { "targets": ["hay bale", "milk churn", "water trough"], "timeLimit": 60 }
+  },
+  {
+    "level": "school/5",
+    "changes": { "targets": ["basketball hoop", "school desk"], "timeLimit": 95 }
+  },
+  {
+    "level": "supermarket/2",
+    "changes": { "targets": ["wet floor sign", "chest freezer", "drinks fridge"], "timeLimit": 65 }
+  },
+  {
+    "level": "kitchen/2",
+    "changes": {
+      "targets": ["cabbage", "kitchen chair", "breakfast table"],
+      "timeLimit": 75,
+      "specialRules": [
+        { "type": "sorting", "penalty": 5 }
+      ]
+    }
+  },
+  {
+    "level": "bedroom/2",
+    "changes": { "targets": ["dolls house", "toy blocks", "trainers"], "timeLimit": 80 }
+  },
+  {
+    "level": "garden/5",
+    "changes": { "targets": ["raised bed", "hedge", "topiary"], "timeLimit": 60 }
+  },
+  {
+    "level": "building-site/2",
+    "changes": {
+      "targets": ["traffic cone", "cable drum"],
+      "timeLimit": 95,
+      "specialRules": [
+        { "type": "sorting", "penalty": 5 }
+      ]
+    }
+  },
+  {
+    "level": "airport/2",
+    "changes": { "targets": ["luggage trolley", "airport sign", "litter bin"], "timeLimit": 55 }
+  },
+  {
+    "level": "harbour/2",
+    "changes": { "targets": ["barrel", "rowing boat"], "timeLimit": 60 }
+  },
+  {
+    "level": "sushi-bar/2",
+    "changes": { "targets": ["onigiri", "steamer basket", "bar stool"], "timeLimit": 65 }
+  },
+  {
+    "level": "arctic/2",
+    "changes": { "targets": ["ice block", "puffin", "seal pup"], "timeLimit": 70 }
+  },
+  {
+    "level": "stone-age-camp/2",
+    "changes": {
+      "targets": ["berry basket", "skin drum"],
+      "timeLimit": 65,
+      "specialRules": [{ "type": "sorting", "penalty": 5 }]
+    }
+  },
+  {
+    "level": "robot-factory/2",
+    "changes": {
+      "targets": ["coil spring", "robot head", "robot dog"],
+      "timeLimit": 110,
+      "specialRules": [{ "type": "sorting", "penalty": 5 }]
+    }
+  },
+  {
+    "level": "ancient-egypt/2",
+    "changes": { "targets": ["clay jar", "papyrus plant", "senet board"], "timeLimit": 60 }
+  },
+  {
+    "level": "beach/2",
+    "changes": { "targets": ["beach ball", "picnic basket", "deckchair"], "timeLimit": 60 }
+  },
+  {
+    "level": "haunted-house/2",
+    "changes": { "targets": ["candelabra", "owl", "suit of armour"], "timeLimit": 45 }
+  },
+  {
+    "level": "coral-reef/2",
+    "changes": {
+      "targets": ["brain coral", "jellyfish"],
+      "timeLimit": 55,
+      "specialRules": [{ "type": "sorting", "penalty": 5 }]
+    }
+  },
+  { "level": "city/2" },
+  { "level": "farmyard/2" },
+  { "level": "school/2" },
+  { "level": "supermarket/2" },
+  { "level": "kitchen/2" },
+  { "level": "bedroom/2" },
+  { "level": "garden/2" },
+  { "level": "building-site/2" },
+  { "level": "airport/2" },
+  { "level": "harbour/2" },
+  { "level": "sushi-bar/2" },
+  { "level": "arctic/2" },
+  { "level": "stone-age-camp/2" },
+  { "level": "robot-factory/2" },
+  { "level": "ancient-egypt/2" },
+  { "level": "beach/2" },
+  { "level": "haunted-house/2" },
+  { "level": "coral-reef/2" },
+  {
+    "level": "city/5",
+    "changes": {
+      "targets": ["post box", "skip", "street tree"],
+      "timeLimit": 110,
+      "specialRules": [
+        { "type": "sorting", "penalty": 5 }
+      ]
+    }
+  },
+  {
+    "level": "farmyard/2",
+    "changes": {
+      "targets": ["apple crate", "fence"],
+      "timeLimit": 45,
+      "specialRules": [
+        { "type": "sorting", "penalty": 5 }
+      ]
+    }
+  },
+  {
+    "level": "school/5",
+    "changes": {
+      "targets": ["globe", "seesaw"],
+      "timeLimit": 75,
+      "specialRules": [
+        { "type": "sorting", "penalty": 5 }
+      ]
+    }
+  },
+  {
+    "level": "supermarket/5",
+    "changes": { "targets": ["flower stand", "kitchen roll"], "timeLimit": 80 }
+  },
+  {
+    "level": "kitchen/5",
+    "changes": { "targets": ["breakfast table", "cutlery pot", "stand mixer"], "timeLimit": 110 }
+  },
+  {
+    "level": "bedroom/8",
+    "changes": {
+      "targets": ["blanket", "floor mirror", "play tent"],
+      "timeLimit": 105,
+      "specialRules": [
+        { "type": "sorting", "penalty": 5 }
+      ]
+    }
+  },
+  {
+    "level": "garden/2",
+    "changes": {
+      "targets": ["seed tray", "tool basket", "topiary"],
+      "timeLimit": 45,
+      "specialRules": [
+        { "type": "sorting", "penalty": 5 }
+      ]
+    }
+  },
+  {
+    "level": "building-site/5",
+    "changes": { "targets": ["water tank", "hard hat", "road sign"], "timeLimit": 105 }
+  },
+  {
+    "level": "airport/5",
+    "changes": { "targets": ["luggage cart", "baggage tug", "cabin case"], "timeLimit": 100 }
+  },
+  {
+    "level": "harbour/5",
+    "changes": { "targets": ["anchor", "container red"], "timeLimit": 115 }
+  },
+  {
+    "level": "sushi-bar/5",
+    "changes": {
+      "targets": ["lucky cat", "paper lantern"],
+      "timeLimit": 45,
+      "specialRules": [{ "type": "sorting", "penalty": 5 }]
+    }
+  },
+  {
+    "level": "arctic/5",
+    "changes": { "targets": ["arctic fox", "snowman"], "timeLimit": 60 }
+  },
+  {
+    "level": "stone-age-camp/5",
+    "changes": { "targets": ["giant deer", "campfire"], "timeLimit": 85, "specialRules": [] }
+  },
+  {
+    "level": "robot-factory/5",
+    "changes": { "targets": ["sweeper robot", "helper robot", "walker robot"], "timeLimit": 95 }
+  },
+  {
+    "level": "ancient-egypt/5",
+    "changes": { "targets": ["cat statue", "stone block", "donkey"], "timeLimit": 95 }
+  },
+  {
+    "level": "beach/5",
+    "changes": {
+      "targets": ["sandcastle", "windbreak", "surfboards"],
+      "timeLimit": 80,
+      "specialRules": [{ "type": "sorting", "penalty": 5 }]
+    }
+  },
+  {
+    "level": "haunted-house/5",
+    "changes": { "targets": ["grandfather clock", "rocking chair", "black cat"], "timeLimit": 60 }
+  },
+  {
+    "level": "coral-reef/5",
+    "changes": {
+      "targets": ["octopus", "fan coral", "dolphin"],
+      "timeLimit": 90,
+      "specialRules": [{ "type": "sorting", "penalty": 5 }]
+    }
+  },
+  { "level": "city/5" },
+  { "level": "farmyard/5" },
+  { "level": "school/5" },
+  { "level": "supermarket/5" },
+  { "level": "kitchen/5" },
+  { "level": "bedroom/5" },
+  { "level": "garden/5" },
+  { "level": "building-site/5" },
+  { "level": "airport/5" },
+  { "level": "harbour/5" },
+  { "level": "sushi-bar/5" },
+  { "level": "arctic/5" },
+  { "level": "stone-age-camp/5" },
+  { "level": "robot-factory/5" },
+  { "level": "ancient-egypt/5" },
+  { "level": "beach/5" },
+  { "level": "haunted-house/5" },
+  { "level": "coral-reef/5" },
+  {
+    "level": "city/8",
+    "changes": { "targets": ["newsstand", "bench", "cafe table"], "timeLimit": 100 }
+  },
+  {
+    "level": "farmyard/8",
+    "changes": { "targets": ["water trough", "apple crate", "hay bale"], "timeLimit": 75 }
+  },
+  {
+    "level": "school/8",
+    "changes": { "targets": ["street tree", "globe"], "timeLimit": 95 }
+  },
+  {
+    "level": "supermarket/8",
+    "changes": { "targets": ["forklift", "chest freezer"], "timeLimit": 110 }
+  },
+  {
+    "level": "kitchen/8",
+    "changes": { "targets": ["washing machine", "toaster", "cutlery pot"], "timeLimit": 115 }
+  },
+  {
+    "level": "bedroom/5",
+    "changes": { "targets": ["armchair", "school chair"], "timeLimit": 90 }
+  },
+  {
+    "level": "garden/8",
+    "changes": { "targets": ["garden pond", "beehive"], "timeLimit": 100 }
+  },
+  {
+    "level": "building-site/8",
+    "changes": { "targets": ["van", "brick pallet"], "timeLimit": 110 }
+  },
+  {
+    "level": "airport/5",
+    "changes": { "targets": ["propeller", "drinks bottle", "wet floor sign"], "timeLimit": 85 }
+  },
+  {
+    "level": "harbour/8",
+    "changes": { "targets": ["cable reel", "rowing boat", "sack stack"], "timeLimit": 110 }
+  },
+  { "level": "city/8" },
+  { "level": "farmyard/8" },
+  { "level": "school/8" },
+  { "level": "supermarket/8" },
+  { "level": "kitchen/8" },
+  { "level": "bedroom/8" },
+  { "level": "garden/8" },
+  { "level": "building-site/8" },
+  { "level": "airport/8" },
+  { "level": "harbour/8" },
+  { "level": "sushi-bar/8" },
+  { "level": "arctic/8" },
+  { "level": "stone-age-camp/8" },
+  { "level": "robot-factory/8" },
+  { "level": "ancient-egypt/8" },
+  { "level": "beach/8" },
+  { "level": "haunted-house/8" },
+  { "level": "coral-reef/8" }
+]

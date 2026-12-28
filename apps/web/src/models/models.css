@@ -1,0 +1,40 @@
+.models-scene {
+  position: fixed;
+  inset: 0;
+}
+
+.models-panel {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: min(20rem, 100% - 1.5rem);
+  max-height: 45dvh;
+  margin: 0.75rem;
+  padding: 0.75rem;
+  overflow-y: auto;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  background: rgb(255 255 255 / 88%);
+}
+
+.models-panel label {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.models-panel input[type='checkbox'] {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.models-panel input[type='range'] {
+  width: 100%;
+  margin: 0;
+}
+
+.models-panel p {
+  margin: 0.5rem 0;
+}

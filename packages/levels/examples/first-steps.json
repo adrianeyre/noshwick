@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "world": "farmyard",
+  "seed": 1,
+  "timeLimit": 60,
+  "tierMass": [2.5, 6],
+  "objects": {
+    "apple crate": { "shape": "box", "size": [1.1, 0.85, 0.9], "material": "wood" },
+    "pumpkin": { "shape": "sphere", "size": [1.2, 1.2, 1.2], "material": "soft" },
+    "fence post": { "shape": "cylinder", "size": [0.3, 2.4, 0.3], "material": "wood" },
+    "hay bale": { "shape": "box", "size": [1.6, 1.1, 1.2], "material": "soft" },
+    "water tank": { "shape": "cylinder", "size": [2.6, 2.4, 2.6], "material": "metal" }
+  },
+  "targets": ["hay bale", "water tank"],
+  "layout": {
+    "width": 30,
+    "depth": 30,
+    "placements": [
+      { "kind": "apple crate", "x": 0, "z": -4 },
+      { "kind": "apple crate", "x": 3, "z": -4, "turn": 30 },
+      { "kind": "apple crate", "x": -3, "z": -5, "turn": "random" },
+      { "kind": "pumpkin", "x": 5, "z": 1 },
+      { "kind": "pumpkin", "x": -5, "z": 0 },
+      { "kind": "pumpkin", "x": 0, "z": 5 },
+      { "kind": "pumpkin", "x": 6, "z": -7 },
+      { "kind": "fence post", "x": -6, "z": 4, "onItsSide": true, "turn": 20 },
+      { "kind": "fence post", "x": 7, "z": 5, "onItsSide": true, "turn": 90 },
+      { "kind": "hay bale", "x": -8, "z": -6, "turn": "random" },
+      { "kind": "hay bale", "x": 9, "z": -3, "turn": 45 },
+      { "kind": "hay bale", "x": 4, "z": 9 },
+      { "kind": "hay bale", "x": -4, "z": 9, "turn": 15 },
+      { "kind": "water tank", "x": 0, "z": -10 }
+    ]
+  }
+}

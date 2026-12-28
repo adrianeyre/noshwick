@@ -1,0 +1,17 @@
+{
+  "name": "@noshwick/simulation",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The game simulation, independent of React, three.js and the browser (ADR-0001).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json && tsc --project tsconfig.test.json"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "zod": "4.6.7"
+  }
+}

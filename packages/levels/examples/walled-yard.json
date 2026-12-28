@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "world": "farmyard",
+  "seed": 1,
+  "timeLimit": 120,
+  "tierMass": [6, 16],
+  "objects": {
+    "pumpkin": { "shape": "sphere", "size": [1.2, 1.2, 1.2], "material": "soft" },
+    "cabbage": { "shape": "sphere", "size": [1, 1, 1], "material": "soft" },
+    "sheep": { "shape": "box", "size": [0.95, 1.25, 1.5], "material": "soft" },
+    "water trough": { "shape": "box", "size": [1.3, 0.98, 2.3], "material": "metal" },
+    "hay bale": { "shape": "box", "size": [1.6, 1.1, 1.2], "material": "soft" },
+    "yard key": { "shape": "box", "size": [1, 1.1, 1.1], "material": "metal" },
+    "field key": { "shape": "box", "size": [1, 1.1, 1.1], "material": "metal" }
+  },
+  "targets": ["sheep", "hay bale"],
+  "obstacles": [
+    { "type": "wall", "x": -10.25, "z": -7, "length": 13.5 },
+    { "type": "gate", "x": 0, "z": -7, "length": 7, "key": "yard key" },
+    { "type": "wall", "x": 10.25, "z": -7, "length": 13.5 },
+    { "type": "wall", "x": 8, "z": 0.5, "length": 5, "turn": 90, "look": "fence" },
+    { "type": "wall", "x": -9, "z": 6.8, "length": 16, "look": "fence" },
+    { "type": "gate", "x": 2.5, "z": 6.8, "length": 7, "key": "field key" },
+    { "type": "wall", "x": 11.5, "z": 6.8, "length": 11, "look": "fence" },
+    { "type": "bomb", "x": -3.5, "z": -4, "scale": 0.6, "seconds": 4 },
+    { "type": "bomb", "x": 5, "z": -12, "scale": 0.6, "seconds": 4 },
+    { "type": "heavy", "kind": "water trough", "speed": 0.6, "seconds": 5 }
+  ],
+  "powerUps": [
+    { "type": "magnet", "x": 5, "z": 3 },
+    { "type": "shield", "x": -6, "z": 3.5 },
+    { "type": "freeze", "x": 12, "z": 3 },
+    { "type": "giant", "x": -13, "z": -11 },
+    { "type": "radar", "x": 12, "z": -11 }
+  ],
+  "specialRules": [
+    { "type": "weight", "limit": 1 }
+  ],
+  "layout": {
+    "width": 34,
+    "depth": 34,
+    "placements": [
+      { "kind": "pumpkin", "x": 0, "z": -3.5 },
+      { "kind": "pumpkin", "x": 3, "z": -3 },
+      { "kind": "pumpkin", "x": -3, "z": 2 },
+      { "kind": "pumpkin", "x": 2.5, "z": 2.5 },
+      { "kind": "pumpkin", "x": 6, "z": -4 },
+      { "kind": "pumpkin", "x": -6, "z": -2 },
+      { "kind": "pumpkin", "x": 0, "z": 4.3 },
+      { "kind": "pumpkin", "x": 11, "z": -3 },
+      { "kind": "pumpkin", "x": -12, "z": 3 },
+      { "kind": "cabbage", "x": 10.5, "z": 1 },
+      { "kind": "cabbage", "x": 11, "z": -1 },
+      { "kind": "cabbage", "x": -9, "z": -3 },
+      { "kind": "cabbage", "x": -10, "z": 1 },
+      { "kind": "cabbage", "x": -12, "z": -4 },
+      { "kind": "cabbage", "x": 13.5, "z": 0 },
+      { "kind": "yard key", "x": -14.5, "z": -1 },
+      { "kind": "field key", "x": -8, "z": -13 },
+      { "kind": "sheep", "x": -3, "z": -11, "turn": 30 },
+      { "kind": "sheep", "x": 2, "z": -14, "turn": -20 },
+      { "kind": "sheep", "x": 9, "z": -14, "turn": 60 },
+      { "kind": "sheep", "x": -12, "z": -14.5, "turn": 10 },
+      { "kind": "sheep", "x": 13, "z": -15, "turn": 0 },
+      { "kind": "water trough", "x": 0, "z": -10.5, "turn": 90 },
+      { "kind": "water trough", "x": 6, "z": -15, "turn": 90 },
+      { "kind": "water trough", "x": -5, "z": -15, "turn": 0 },
+      { "kind": "water trough", "x": -10, "z": -10, "turn": 90 },
+      { "kind": "hay bale", "x": -10, "z": 11 },
+      { "kind": "hay bale", "x": -3, "z": 13, "turn": 20 },
+      { "kind": "hay bale", "x": 4, "z": 11, "turn": 45 },
+      { "kind": "hay bale", "x": 11, "z": 13 },
+      { "kind": "pumpkin", "x": -6, "z": 10 },
+      { "kind": "pumpkin", "x": 8, "z": 10 },
+      { "kind": "pumpkin", "x": 0, "z": 10 }
+    ]
+  }
+}

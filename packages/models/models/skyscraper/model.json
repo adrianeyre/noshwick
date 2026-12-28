@@ -1,0 +1,8 @@
+{
+  "category": "landmark",
+  "build": "model.py",
+  "collision": { "shape": "box", "size": [5.2, 16, 5.2] },
+  "source": "model.py",
+  "author": "Claude Code, for Noshwick",
+  "licence": "original"
+}

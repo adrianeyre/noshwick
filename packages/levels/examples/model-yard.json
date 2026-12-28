@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "world": "farmyard",
+  "seed": 1,
+  "timeLimit": 90,
+  "tierMass": [5, 14, 21],
+  "objects": {
+    "pumpkin": { "shape": "sphere", "size": [1.2, 1.2, 1.2], "material": "soft" },
+    "sheep": { "shape": "box", "size": [0.95, 1.25, 1.5], "material": "soft" },
+    "tractor": { "shape": "box", "size": [2.0, 2.4, 3.4], "material": "metal" },
+    "chicken coop": { "shape": "box", "size": [2.2, 2.5, 2.6], "material": "wood" },
+    "apple tree": { "shape": "cylinder", "size": [3.2, 4.2, 3.2], "material": "wood" }
+  },
+  "targets": ["sheep", "tractor"],
+  "layout": {
+    "width": 34,
+    "depth": 34,
+    "placements": [
+      { "kind": "pumpkin", "x": 0, "z": -4, "turn": "random" },
+      { "kind": "pumpkin", "x": 3, "z": -3, "turn": "random" },
+      { "kind": "pumpkin", "x": -3, "z": -3, "turn": "random" },
+      { "kind": "pumpkin", "x": 2.5, "z": 2.5, "turn": "random" },
+      { "kind": "pumpkin", "x": -2.5, "z": 3, "turn": "random" },
+      { "kind": "pumpkin", "x": 5.5, "z": 0, "turn": "random" },
+      { "kind": "pumpkin", "x": -5.5, "z": 0.5, "turn": "random" },
+      { "kind": "pumpkin", "x": 0, "z": 6, "turn": "random" },
+      { "kind": "pumpkin", "x": 6, "z": 5, "turn": "random" },
+      { "kind": "pumpkin", "x": -6, "z": 6, "turn": "random" },
+      { "kind": "sheep", "x": -4, "z": -7, "turn": 40 },
+      { "kind": "sheep", "x": 1, "z": -8, "turn": -25 },
+      { "kind": "sheep", "x": 4.5, "z": -7, "turn": 10 },
+      { "kind": "sheep", "x": 8.5, "z": -3, "turn": -70 },
+      { "kind": "sheep", "x": -9, "z": -3, "turn": 60 },
+      { "kind": "sheep", "x": 9, "z": 2.5, "turn": 200 },
+      { "kind": "sheep", "x": -9, "z": 4, "turn": 120 },
+      { "kind": "sheep", "x": 3, "z": 8.5, "turn": 160 },
+      { "kind": "tractor", "x": -6, "z": -11.5, "turn": 35 },
+      { "kind": "tractor", "x": 10, "z": 8.5, "turn": -120 },
+      { "kind": "chicken coop", "x": 6, "z": -12, "turn": -20 },
+      { "kind": "chicken coop", "x": -10.5, "z": 9, "turn": 30 },
+      { "kind": "apple tree", "x": 0, "z": -14, "turn": "random" },
+      { "kind": "apple tree", "x": 12.5, "z": -10, "turn": "random" },
+      { "kind": "apple tree", "x": -13, "z": -6, "turn": "random" }
+    ]
+  }
+}

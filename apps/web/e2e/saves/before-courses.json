@@ -1,0 +1,93 @@
+{
+  "game": "noshwick",
+  "checksum": "1c40e30833b3a5",
+  "save": {
+    "version": 3,
+    "levels": {
+      "city/1": {
+        "stars": 3,
+        "score": 1100
+      },
+      "city/2": {
+        "stars": 2,
+        "score": 1200
+      },
+      "city/3": {
+        "stars": 3,
+        "score": 1300
+      },
+      "city/4": {
+        "stars": 1,
+        "score": 1400
+      },
+      "city/5": {
+        "stars": 2,
+        "score": 1500
+      },
+      "farmyard/1": {
+        "stars": 1,
+        "score": 2100
+      },
+      "farmyard/3": {
+        "stars": 3,
+        "score": 2300
+      },
+      "school/4": {
+        "stars": 2,
+        "score": 3400
+      }
+    },
+    "coins": 345,
+    "album": [
+      "taxi",
+      "bench",
+      "cow"
+    ],
+    "achievements": [
+      "first-bite",
+      "giant-appetite",
+      "whole-helping"
+    ],
+    "cosmetics": {
+      "owned": [],
+      "worn": {
+        "skin": null,
+        "trail": null,
+        "rim": null
+      }
+    },
+    "avatar": {
+      "look": {
+        "shape": "average",
+        "face": "average",
+        "skin": "sand",
+        "eyes": "blue",
+        "hair": "swept",
+        "hairColour": "dark brown",
+        "beard": "none",
+        "glasses": "none",
+        "glassesColour": "charcoal",
+        "hearing": "none",
+        "ears": "both",
+        "hearingColour": "beige",
+        "outfit": "wizard",
+        "colours": "sky",
+        "headwear": true
+      },
+      "bought": []
+    },
+    "days": [
+      "2026-12-23",
+      "2026-12-24"
+    ],
+    "endless": {
+      "city": {
+        "score": 5200,
+        "wave": 4
+      }
+    },
+    "daily": {
+      "2026-12-24": 900
+    }
+  }
+}

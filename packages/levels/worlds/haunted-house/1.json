@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "world": "haunted house",
+  "seed": 581,
+  "timeLimit": 90,
+  "tierMass": [9],
+  "objects": {
+    "kitchen chair": { "shape": "box", "size": [1.4, 2.3, 1.4], "material": "wood" },
+    "rocking chair": { "shape": "box", "size": [1.05, 2, 1.7], "material": "wood" },
+    "grandfather clock": { "shape": "box", "size": [1.86, 4.3, 1.1], "material": "wood" },
+    "suit of armour": { "shape": "box", "size": [1.15, 2.6, 0.86], "material": "metal" },
+    "candelabra": { "shape": "box", "size": [0.86, 1.33, 0.54], "material": "metal" },
+    "spellbook": { "shape": "box", "size": [1.2, 0.36, 0.96], "material": "plastic" },
+    "spider": { "shape": "cylinder", "size": [1.2, 0.8, 1.2], "material": "soft" },
+    "pumpkin lantern": { "shape": "cylinder", "size": [1, 0.95, 1], "material": "soft" },
+    "books": { "shape": "box", "size": [1, 0.9, 0.8], "material": "soft" },
+    "owl": { "shape": "cylinder", "size": [0.84, 1.22, 0.84], "material": "soft" },
+    "table lamp": { "shape": "cylinder", "size": [0.84, 1.25, 0.84], "material": "metal" },
+    "black cat": { "shape": "box", "size": [0.74, 1.12, 0.86], "material": "soft" },
+    "bat": { "shape": "box", "size": [1.2, 1.05, 0.5], "material": "soft" }
+  },
+  "targets": ["candelabra", "spellbook"],
+  "mechanics": [
+    { "type": "haunt", "ghosts": 1, "kinds": ["kitchen chair", "rocking chair"], "first": 4, "rest": 2.5, "distance": 4 }
+  ],
+  "powerUps": [
+    { "type": "magnet", "x": 0, "z": 12 }
+  ],
+  "layout": {
+    "width": 38,
+    "depth": 34,
+    "ground": {
+      "surface": "floorboards",
+      "areas": [
+        { "surface": "rug", "x": 0, "z": -2, "width": 9, "depth": 24 }
+      ]
+    },
+    "placements": [
+      { "kind": "kitchen chair", "x": -9, "z": -8 },
+      { "kind": "kitchen chair", "x": -3, "z": -8 },
+      { "kind": "kitchen chair", "x": 3, "z": -8 },
+      { "kind": "kitchen chair", "x": 9, "z": -8 },
+      { "kind": "rocking chair", "x": -11, "z": 3, "turn": 30 },
+      { "kind": "rocking chair", "x": 11, "z": 3, "turn": -30 },
+      { "kind": "grandfather clock", "x": -14.6, "z": -13.6 },
+      { "kind": "grandfather clock", "x": 14.6, "z": -13.6 },
+      { "kind": "suit of armour", "x": -6, "z": -13.8 },
+      { "kind": "suit of armour", "x": 6, "z": -13.8 },
+      { "kind": "candelabra", "x": -3.4, "z": -5 },
+      { "kind": "candelabra", "x": 0, "z": -5 },
+      { "kind": "candelabra", "x": 3.4, "z": -5 },
+      { "kind": "candelabra", "x": -13.6, "z": -4 },
+      { "kind": "candelabra", "x": 13.6, "z": -4 },
+      { "kind": "candelabra", "x": -8, "z": 9.6 },
+      { "kind": "candelabra", "x": 8, "z": 9.6 },
+      { "kind": "spellbook", "x": -7, "z": 6.4, "turn": 12 },
+      { "kind": "spellbook", "x": 0, "z": 6.4, "turn": 12 },
+      { "kind": "spellbook", "x": 7, "z": 6.4, "turn": 12 },
+      { "kind": "spellbook", "x": -15, "z": 11.4, "turn": 30 },
+      { "kind": "spellbook", "x": 15, "z": 11.4, "turn": -30 },
+      { "kind": "spider", "x": -15.36, "z": 1.22, "turn": 53 },
+      { "kind": "spider", "x": -13.57, "z": 14.73, "turn": -122 },
+      { "kind": "spider", "x": 13.36, "z": 1.63, "turn": -93 },
+      { "kind": "spider", "x": -5.78, "z": 1.06, "turn": 4 },
+      { "kind": "pumpkin lantern", "x": -3.15, "z": 6.8, "turn": 107 },
+      { "kind": "pumpkin lantern", "x": 16.24, "z": 6.41, "turn": -73 },
+      { "kind": "pumpkin lantern", "x": 2.17, "z": -3.42, "turn": -108 },
+      { "kind": "pumpkin lantern", "x": 11.82, "z": 9.69, "turn": 42 },
+      { "kind": "pumpkin lantern", "x": -0.71, "z": -11.05, "turn": 48 },
+      { "kind": "pumpkin lantern", "x": 7.86, "z": 1.43, "turn": -62 },
+      { "kind": "books", "x": 3.89, "z": 3.87, "turn": -153 },
+      { "kind": "books", "x": -0.54, "z": 14.71, "turn": 123 },
+      { "kind": "books", "x": 1.4, "z": -11.62, "turn": -138 },
+      { "kind": "books", "x": 1.88, "z": 6.55, "turn": 47 },
+      { "kind": "books", "x": 13.35, "z": -8.55, "turn": -98 },
+      { "kind": "books", "x": -5.6, "z": -3.23, "turn": -77 },
+      { "kind": "owl", "x": -10.19, "z": 13.74, "turn": 55 },
+      { "kind": "owl", "x": -13.08, "z": -6.17, "turn": 174 },
+      { "kind": "table lamp", "x": -12.42, "z": -9.15, "turn": 124 },
+      { "kind": "table lamp", "x": -11.15, "z": -4.46, "turn": 87 },
+      { "kind": "table lamp", "x": 10.45, "z": 4.85, "turn": -110 },
+      { "kind": "table lamp", "x": 11.97, "z": 13.1, "turn": 130 },
+      { "kind": "black cat", "x": 6.35, "z": -1.77, "turn": -1 },
+      { "kind": "black cat", "x": -4.16, "z": 10.95, "turn": 32 },
+      { "kind": "black cat", "x": 6.67, "z": -8.26, "turn": 109 },
+      { "kind": "black cat", "x": 16.22, "z": -2.68, "turn": -71 },
+      { "kind": "bat", "x": 3.43, "z": 11.78, "turn": 71 },
+      { "kind": "bat", "x": -15.67, "z": -5.78, "turn": -24 },
+      { "kind": "bat", "x": 9.5, "z": 9.53, "turn": 96 }
+    ],
+    "scenery": [
+      { "kind": "mansion fence", "x": -17.6, "z": -18.7 },
+      { "kind": "mansion fence", "x": -8.8, "z": -18.7 },
+      { "kind": "mansion fence", "x": 0, "z": -18.7 },
+      { "kind": "mansion fence", "x": 8.8, "z": -18.7 },
+      { "kind": "mansion fence", "x": 17.6, "z": -18.7 }
+    ]
+  }
+}

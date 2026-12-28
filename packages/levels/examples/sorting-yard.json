@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "world": "farmyard",
+  "seed": 1,
+  "timeLimit": 90,
+  "tierMass": [6, 14],
+  "objects": {
+    "cabbage": { "shape": "sphere", "size": [1, 1, 1], "material": "soft" },
+    "pumpkin": { "shape": "sphere", "size": [1.2, 1.2, 1.2], "material": "soft" },
+    "chicken": { "shape": "box", "size": [0.62, 0.95, 0.95], "material": "soft" },
+    "pig": { "shape": "box", "size": [1, 1.1, 1.8], "material": "soft" },
+    "sheep": { "shape": "box", "size": [0.95, 1.25, 1.5], "material": "soft" }
+  },
+  "targets": ["chicken", "pig", "sheep"],
+  "powerUps": [
+    { "type": "radar", "x": 3, "z": 4 }
+  ],
+  "specialRules": [
+    { "type": "sorting" }
+  ],
+  "layout": {
+    "width": 32,
+    "depth": 32,
+    "placements": [
+      { "kind": "cabbage", "x": 4, "z": -1 },
+      { "kind": "cabbage", "x": -4, "z": 0 },
+      { "kind": "cabbage", "x": 0, "z": 5 },
+      { "kind": "cabbage", "x": 8, "z": 3 },
+      { "kind": "cabbage", "x": -8, "z": 3 },
+      { "kind": "cabbage", "x": 2, "z": -10 },
+      { "kind": "cabbage", "x": -3, "z": -11 },
+      { "kind": "cabbage", "x": 12, "z": 6 },
+      { "kind": "pumpkin", "x": 6, "z": -5 },
+      { "kind": "pumpkin", "x": -6, "z": -5 },
+      { "kind": "pumpkin", "x": -5, "z": 7 },
+      { "kind": "pumpkin", "x": 6, "z": 8 },
+      { "kind": "pumpkin", "x": 11, "z": -2 },
+      { "kind": "pumpkin", "x": -11, "z": 0 },
+      { "kind": "sheep", "x": 2.5, "z": -4, "turn": 30 },
+      { "kind": "sheep", "x": -3, "z": -5, "turn": -20 },
+      { "kind": "sheep", "x": 9, "z": -10, "turn": 70 },
+      { "kind": "sheep", "x": -10, "z": -8, "turn": 0 },
+      { "kind": "pig", "x": -1, "z": -8, "turn": 90 },
+      { "kind": "pig", "x": 10, "z": 1, "turn": 20 },
+      { "kind": "pig", "x": -8, "z": 8, "turn": -45 },
+      { "kind": "chicken", "x": 5, "z": -12, "turn": 15 },
+      { "kind": "chicken", "x": -12, "z": -12, "turn": 90 },
+      { "kind": "chicken", "x": 12, "z": 11, "turn": 200 },
+      { "kind": "chicken", "x": -1, "z": 11, "turn": 10 }
+    ]
+  }
+}

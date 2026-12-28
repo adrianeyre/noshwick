@@ -1,0 +1,51 @@
+{
+  "name": "@noshwick/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The Noshwick web app. It draws the simulation.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "editor": "vite --open /editor.html",
+    "preview:editor": "vite build --config vite.editor.config.ts && vite preview --config vite.editor.config.ts --port 4174 --strictPort",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --project tsconfig.json && tsc --project service-worker/tsconfig.json",
+    "test:e2e": "playwright test",
+    "first-load:check": "node scripts/check-first-load.ts",
+    "site:check": "node scripts/check-site.ts",
+    "icons:draw": "node scripts/draw-icons.ts",
+    "card:draw": "node scripts/draw-card.ts",
+    "plans:draw": "node scripts/draw-plans.ts",
+    "readme:photograph": "node scripts/photograph-readme.ts",
+    "starters:photograph": "node scripts/photograph-starters.ts",
+    "worlds:photograph": "node scripts/photograph-worlds.ts",
+    "items:photograph": "node scripts/photograph-items.ts",
+    "objects:photograph": "node scripts/photograph-objects.ts",
+    "models:photograph": "node scripts/photograph.ts",
+    "avatar:photograph": "node scripts/photograph-avatar.ts",
+    "identity:photograph": "node scripts/photograph-identity.ts",
+    "nosh:photograph": "node scripts/photograph-nosh.ts",
+    "start:measure": "node scripts/measure-start.ts",
+    "course:measure": "node scripts/measure-course.ts"
+  },
+  "dependencies": {
+    "@noshwick/levels": "workspace:*",
+    "@noshwick/models": "workspace:*",
+    "@noshwick/simulation": "workspace:*",
+    "@react-three/fiber": "9.8.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@gltf-transform/core": "4.5.1",
+    "@playwright/test": "1.66.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "vite": "8.4.6"
+  }
+}

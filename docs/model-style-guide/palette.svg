@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 330" font-family="system-ui, sans-serif" font-size="14">
+  <title>The model palette</title>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <rect x="10" y="8" width="150" height="56" rx="12" fill="#c93a2b" stroke="#34303a" stroke-opacity="0.15"/>
+  <text x="12" y="82" fill="#17131f" font-weight="600">Barn red</text>
+  <text x="12" y="100" fill="#5b5566">#c93a2b</text>
+  <rect x="180" y="8" width="150" height="56" rx="12" fill="#f07a1c" stroke="#34303a" stroke-opacity="0.15"/>
+  <text x="182" y="82" fill="#17131f" font-weight="600">Pumpkin</text>
+  <text x="182" y="100" fill="#5b5566">#f07a1c</text>
+  <rect x="350" y="8" width="150" height="56" rx="12" fill="#f7b733" stroke="#34303a" stroke-opacity="0.15"/>
+  <text x="352" y="82" fill="#17131f" font-weight="600">Sunshine</text>
+  <text x="352" y="100" fill="#5b5566">#f7b733</text>
+  <rect x="520" y="8" width="150" height="56" rx="12" fill="#f09a92" stroke="#34303a" stroke-opacity="0.15"/>
+  <text x="522" y="82" fill="#17131f" font-weight="600">Blossom</text>
+  <text x="522" y="100" fill="#5b5566">#f09a92</text>
+  <rect x="690" y="8" width="150" height="56" rx="12" fill="#f8ead0" stroke="#34303a" stroke-opacity="0.15"/>
+  <text x="692" y="82" fill="#17131f" font-weight="600">Cream</text>
+  <text x="692" y="100" fill="#5b5566">#f8ead0</text>
+  <rect x="10" y="118" width="150" height="56" rx="12" fill="#c08650" stroke="#34303a" stroke-opacity="0.15"/>
+  <text x="12" y="192" fill="#17131f" font-weight="600">Oak</text>
+  <text x="12" y="210" fill="#5b5566">#c08650</text>
+  <rect x="180" y="118" width="150" height="56" rx="12" fill="#7b4a2b" stroke="#34303a" stroke-opacity="0.15"/>
+  <text x="182" y="192" fill="#17131f" font-weight="600">Dark oak</text>
+  <text x="182" y="210" fill="#5b5566">#7b4a2b</text>
+  <rect x="350" y="118" width="150" height="56" rx="12" fill="#e6bd5c" stroke="#34303a" stroke-opacity="0.15"/>
+  <text x="352" y="192" fill="#17131f" font-weight="600">Straw</text>
+  <text x="352" y="210" fill="#5b5566">#e6bd5c</text>
+  <rect x="520" y="118" width="150" height="56" rx="12" fill="#74b13f" stroke="#34303a" stroke-opacity="0.15"/>
+  <text x="522" y="192" fill="#17131f" font-weight="600">Leaf</text>
+  <text x="522" y="210" fill="#5b5566">#74b13f</text>
+  <rect x="690" y="118" width="150" height="56" rx="12" fill="#3d7a37" stroke="#34303a" stroke-opacity="0.15"/>
+  <text x="692" y="192" fill="#17131f" font-weight="600">Deep leaf</text>
+  <text x="692" y="210" fill="#5b5566">#3d7a37</text>
+  <rect x="10" y="228" width="150" height="56" rx="12" fill="#4f9dde" stroke="#34303a" stroke-opacity="0.15"/>
+  <text x="12" y="302" fill="#17131f" font-weight="600">Sky</text>
+  <text x="12" y="320" fill="#5b5566">#4f9dde</text>
+  <rect x="180" y="228" width="150" height="56" rx="12" fill="#8cc3c0" stroke="#34303a" stroke-opacity="0.15"/>
+  <text x="182" y="302" fill="#17131f" font-weight="600">Duck egg</text>
+  <text x="182" y="320" fill="#5b5566">#8cc3c0</text>
+  <rect x="350" y="228" width="150" height="56" rx="12" fill="#b4bcc4" stroke="#34303a" stroke-opacity="0.15"/>
+  <text x="352" y="302" fill="#17131f" font-weight="600">Steel</text>
+  <text x="352" y="320" fill="#5b5566">#b4bcc4</text>
+  <rect x="520" y="228" width="150" height="56" rx="12" fill="#34303a" stroke="#34303a" stroke-opacity="0.15"/>
+  <text x="522" y="302" fill="#17131f" font-weight="600">Charcoal</text>
+  <text x="522" y="320" fill="#5b5566">#34303a</text>
+  <rect x="690" y="228" width="150" height="56" rx="12" fill="#6a4c93" stroke="#34303a" stroke-opacity="0.15"/>
+  <text x="692" y="302" fill="#17131f" font-weight="600">Nosh</text>
+  <text x="692" y="320" fill="#5b5566">#6a4c93</text>
+</svg>
