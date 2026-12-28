@@ -37,7 +37,8 @@ async function openScreen(page: Page, id: string): Promise<void> {
 }
 
 const FAR = [20, 20] as const;
-const dialog = (page: Page, name: string) => expect(page.getByRole('dialog', { name })).toBeVisible({ timeout: 45_000 });
+/** Some open when the time is up, and without a graphics card the game runs far slower than the clock. */
+const dialog = (page: Page, name: string) => expect(page.getByRole('dialog', { name })).toBeVisible({ timeout: 120_000 });
 
 const pause = async (page: Page) => {
   await openLevel(page, crates([FAR]));

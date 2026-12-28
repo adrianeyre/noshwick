@@ -101,10 +101,10 @@ export async function waitForTimer(page: Page, seconds: number): Promise<void> {
   await expect.poll(async () => Number(await page.getByRole('timer').textContent()), { timeout: 200_000, intervals: [100] }).toBeLessThanOrEqual(seconds);
 }
 
-/** Holds a key until the hole has gone somewhere. */
+/** Holds a key until the hole has gone somewhere, which takes long without a graphics card. */
 export async function holdUntil(page: Page, key: string, arrived: (details: Details) => boolean): Promise<void> {
   await page.keyboard.down(key);
-  await expect(async () => expect(arrived(await readDetails(page))).toBe(true)).toPass({ intervals: [50], timeout: 15_000 });
+  await expect(async () => expect(arrived(await readDetails(page))).toBe(true)).toPass({ intervals: [50], timeout: 60_000 });
   await page.keyboard.up(key);
 }
 

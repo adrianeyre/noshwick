@@ -125,7 +125,13 @@ for (const { name, open } of STATES.filter(({ isPlaying }) => !isPlaying)) {
     for (let press = 0; press < count + 4; press += 1) {
       // First, because the focus isn't shown where a click has put it.
       await page.keyboard.press(next);
-      const { name: what, problem, index } = await describeFocus(page);
+      let focus = await describeFocus(page);
+      // WebKit moves the focus first and scrolls to it a little later.
+      for (let wait = 0; focus.problem && wait < 20; wait += 1) {
+        await page.waitForTimeout(100);
+        focus = await describeFocus(page);
+      }
+      const { name: what, problem, index } = focus;
       if (index >= 0) reached.add(index);
       if (problem) problems.add(`${what} ${problem}`);
     }
