@@ -1,4 +1,5 @@
 import { test as base } from '@playwright/test';
+import { drawSmall, SHARE } from './drawn-small.ts';
 
 /** Visits as an ordinary window does. Playwright's are private, and a private one in WebKit forgets files when it is reloaded. */
 export const test = base.extend({
@@ -14,6 +15,7 @@ export const test = base.extend({
       hasTouch,
       ...(serviceWorkers && { serviceWorkers }),
     });
+    await context.addInitScript(drawSmall, SHARE);
     await provide(context);
     await context.close();
   },

@@ -1,7 +1,8 @@
 import { chooseChallenge } from '@noshwick/levels/daily';
 import { packLevels } from '@noshwick/levels/pack';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { crates } from './level.ts';
+import { test } from './drawn-small.ts';
 
 const DATE = '2026-12-24';
 const NEXT = '2026-12-25';

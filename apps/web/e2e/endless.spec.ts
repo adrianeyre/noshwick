@@ -1,6 +1,7 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { crates, readDetails, swallowNearest, swapLevel, waitUntilDrawn } from './level.ts';
 import { clears, EMPTY, store } from './save.ts';
+import { test } from './drawn-small.ts';
 
 async function openEndless(page: Page, level: object): Promise<void> {
   await page.addInitScript(() => localStorage.setItem('noshwick.quality', 'low'));

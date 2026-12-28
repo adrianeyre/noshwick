@@ -1,6 +1,7 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { expectMap } from './map.ts';
 import { clears, EMPTY, store } from './save.ts';
+import { test } from './drawn-small.ts';
 
 const card = (page: Page) => page.getByRole('region', { name: 'Install Noshwick' });
 

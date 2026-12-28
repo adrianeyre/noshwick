@@ -1,6 +1,7 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { crates, dragMouse, holdUntil, openLevel, readDetails } from './level.ts';
 import { CORE } from './core.ts';
+import { test } from './drawn-small.ts';
 
 // Far from the hole, so that nothing is swallowed on the way.
 const LEVEL = crates([[25, 25]]);
@@ -9,6 +10,11 @@ const LEVEL = crates([[25, 25]]);
 async function expectMoved(page: Page, axis: 'x' | 'z', direction: 1 | -1, from = 0): Promise<void> {
   await expect(async () => expect(((await readDetails(page))[axis] - from) * direction).toBeGreaterThan(1)).toPass();
 }
+
+test.beforeEach(async ({ page }) => {
+  test.slow();
+  await page.addInitScript(() => localStorage.setItem('noshwick.quality', 'low'));
+});
 
 test('dragging the mouse anywhere steers the hole and starts the timer', CORE, async ({ page }) => {
   await openLevel(page, LEVEL);

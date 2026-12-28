@@ -1,8 +1,9 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { COURSES, WORLDS } from './courses.ts';
 import { packOf } from './level.ts';
 import { course, expectMap, stop } from './map.ts';
 import { CORE } from './core.ts';
+import { test } from './drawn-small.ts';
 
 test('the app opens on the Map, which fits the screen', CORE, async ({ page }) => {
   const errors: string[] = [];

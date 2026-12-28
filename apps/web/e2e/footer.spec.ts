@@ -1,4 +1,5 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './drawn-small.ts';
 
 const footer = (page: Page) => page.getByRole('contentinfo');
 const DIALOGS = [

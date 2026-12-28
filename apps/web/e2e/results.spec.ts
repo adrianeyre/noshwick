@@ -1,10 +1,16 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { crates, dragMouse, holdUntil, openLevel, swallowNearest } from './level.ts';
 import { expectMap } from './map.ts';
 import { CORE } from './core.ts';
+import { test } from './drawn-small.ts';
 
 const NEAR = [0, -2.5] as const;
 const FAR = [20, 20] as const;
+
+test.beforeEach(async ({ page }) => {
+  test.slow();
+  await page.addInitScript(() => localStorage.setItem('noshwick.quality', 'low'));
+});
 
 test('clearing a Level shows Stars, time left and Score, and it can be played again', CORE, async ({ page }) => {
   await openLevel(page, crates([NEAR]));

@@ -1,7 +1,8 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { clearCourse } from './courses.ts';
 import { course, expectMap, stop } from './map.ts';
 import { EMPTY, store } from './save.ts';
+import { test } from './drawn-small.ts';
 
 test.beforeEach(async ({ page }) => {
   test.slow();

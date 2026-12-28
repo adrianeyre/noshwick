@@ -1,5 +1,6 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { keep, openMaker, part, readKept, readOnly, selection, swallowAhead } from './maker.ts';
+import { test } from './drawn-small.ts';
 
 test.beforeEach(async ({ page }) => {
   test.slow();

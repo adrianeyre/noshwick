@@ -1,6 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { STATES } from './states.ts';
+import { test } from './drawn-small.ts';
 
 /** The narrowest phone that the game is for, upright and on its side. */
 const PHONE = { width: 360, height: 740 };

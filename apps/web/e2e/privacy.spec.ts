@@ -1,6 +1,7 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { crates, dragMouse, openLevel, swallowNearest, waitUntilDrawn } from './level.ts';
 import { expectMap, stop } from './map.ts';
+import { test } from './drawn-small.ts';
 
 interface Traffic {
   /** Every address that the page has asked for. */

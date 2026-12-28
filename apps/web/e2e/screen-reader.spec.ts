@@ -1,5 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { SCREENS } from '../src/screens/address.ts';
+import { test } from './drawn-small.ts';
 
 test.beforeEach(async ({ page }) => {
   test.slow();

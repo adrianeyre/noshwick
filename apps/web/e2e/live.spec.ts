@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './drawn-small.ts';
 
 const liveURL = process.env['BASE_URL'];
 

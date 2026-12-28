@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { draw, keep, readKept, swallowAhead } from './maker.ts';
 import { readStored } from './save.ts';
+import { test } from './drawn-small.ts';
 
 const LOW = () => localStorage.setItem('noshwick.quality', 'low');
 

@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { readLevel } from '../../../packages/levels/src/files.ts';
+import { test } from './drawn-small.ts';
 
 /** Opens the editor on an empty Level, looking straight down so that a distance on the screen is one on the ground. */
 async function openEditor(page: Page): Promise<void> {

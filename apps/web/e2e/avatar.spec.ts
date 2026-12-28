@@ -1,5 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { crates, openLevel, swallowNearest } from './level.ts';
+import { test } from './drawn-small.ts';
 
 const scene = (page: Page) => page.getByTestId('scene');
 
