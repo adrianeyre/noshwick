@@ -218,14 +218,19 @@ jobs:
           - { project: phone, shard: 2/3 }
           - { project: phone, shard: 3/3 }
           - { project: editor, shard: 1/1 }
+    # Has the browsers and all that they need, because Ubuntu's own servers sometimes take minutes to send that. The version
+    # must be that of @playwright/test: with any other, no browser is found and the tests fail at once.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --ipc=host
     env:
-      BROWSER: ${{ matrix.project == 'phone' && 'webkit' || matrix.project == 'editor' && 'chromium' || matrix.project }}
+      # Firefox refuses to start in a home that belongs to somebody else.
+      HOME: /root
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
       # Quicker than waiting for another job to build it and send 1.6 GB.
       - run: pnpm --filter @noshwick/web build
-      - run: pnpm --filter @noshwick/web exec playwright install --with-deps "$BROWSER"
       # Firefox on Linux has no WebGL without a display, even headless.
       - run: ${{ matrix.project == 'firefox' && 'xvfb-run --auto-servernum' || '' }} pnpm test:e2e --project=${{ matrix.project }} --shard=${{ matrix.shard }}
         env:
@@ -351,11 +356,13 @@ jobs:
     needs: deploy
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --ipc=host
     steps:
       - uses: actions/checkout@v7
         with: *without-models
       - uses: ./.github/actions/setup
-      - run: pnpm --filter @noshwick/web exec playwright install --with-deps chromium
       # What a player can't do without, and what only the host decides.
       - run: pnpm test:e2e --project=chromium --grep '@core|plain HTTP'
         env:
