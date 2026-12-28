@@ -20,26 +20,33 @@ test('the app opens on the Map, which fits the screen', async ({ page }) => {
 });
 
 // The first ten Courses, and then one of each block of ten: there are too many Levels to open them all.
+// Each opens a few of a Course's Levels, so that CI can share them out between machines.
+const PER_TEST = 6;
+const PARTS = Math.ceil(WORLDS.length / PER_TEST);
 for (const number of COURSES.filter((each) => each <= 10 || each % 10 === 0)) {
-  test(`every Level of Course ${number} opens`, async ({ page }) => {
-    // The Map draws the Avatar again after each.
-    test.setTimeout(600_000);
-    await page.goto(`/?unlocked#course/${number}`);
-    await expectMap(page, number);
-    // The examples come with the last Course.
-    const links = page.locator(number === COURSES.at(-1) ? '.trail a, .examples a' : '.trail a');
-    const count = await links.count();
-    expect(count).toBeGreaterThanOrEqual(WORLDS.length);
-    /* oxlint-disable no-await-in-loop -- one page can show only one Level at a time */
-    for (let index = 0; index < count; index += 1) {
-      await links.nth(index).click();
-      await expect(page.getByRole('timer')).toBeVisible({ timeout: 60_000 });
-      // The browser's back button leaves a Level too, for the Course that was open.
-      await page.goBack();
+  for (let part = 1; part <= PARTS; part += 1) {
+    test(`every Level of Course ${number} opens (${part} of ${PARTS})`, async ({ page }) => {
+      // The Map draws the Avatar again after each.
+      test.setTimeout(600_000);
+      await page.goto(`/?unlocked#course/${number}`);
       await expectMap(page, number);
-    }
-    /* oxlint-enable no-await-in-loop */
-  });
+      // The examples come with the last Course.
+      const links = page.locator(number === COURSES.at(-1) ? '.trail a, .examples a' : '.trail a');
+      const count = await links.count();
+      expect(count).toBeGreaterThanOrEqual(WORLDS.length);
+      // The last part takes whatever is left.
+      const end = part === PARTS ? count : part * PER_TEST;
+      /* oxlint-disable no-await-in-loop -- one page can show only one Level at a time */
+      for (let index = (part - 1) * PER_TEST; index < end; index += 1) {
+        await links.nth(index).click();
+        await expect(page.getByRole('timer')).toBeVisible({ timeout: 60_000 });
+        // The browser's back button leaves a Level too, for the Course that was open.
+        await page.goBack();
+        await expectMap(page, number);
+      }
+      /* oxlint-enable no-await-in-loop */
+    });
+  }
 }
 
 test('a Level that cannot be downloaded says so, and leads back to the Map', async ({ page }) => {
