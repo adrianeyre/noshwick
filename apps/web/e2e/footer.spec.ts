@@ -1,4 +1,5 @@
 import { expect, type Page } from '@playwright/test';
+import manifest from '../package.json' with { type: 'json' };
 import { test } from './drawn-small.ts';
 
 const footer = (page: Page) => page.getByRole('contentinfo');
@@ -15,6 +16,8 @@ test('each item of the footer opens its own dialog, which gives the focus back',
   test.slow();
   await page.goto('/');
   await expect(footer(page).getByRole('listitem')).toHaveCount(1 + DIALOGS.length);
+  // Each release changes the version in package.json (release/files.ts), and the footer must follow it.
+  await expect(footer(page).getByRole('button', { name: /^Version / })).toContainText(`Version ${manifest.version}`);
   /* oxlint-disable no-await-in-loop -- there is only one page */
   for (const [name, title] of DIALOGS) {
     const item = footer(page).getByRole('button', { name });
