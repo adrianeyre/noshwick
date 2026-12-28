@@ -1,6 +1,6 @@
 # Deployment and releases
 
-Every merge to `main` runs the checks, and Vercel builds the site at the same time, where nobody sees it. When every check has passed, the version is released, the domain is pointed at that build and the live site is smoke tested. If anything fails, nothing goes live. The page shows its version and commit, such as "Version 0.1.0 (69f2ccf)".
+Every merge to `main` runs the checks, and Vercel builds the site at the same time, where nobody sees it. When every check has passed, the version is released, the domain is pointed at that build and the live site is smoke tested. If anything fails, nothing goes live. The page shows its version and commit, such as "Version 1.0.0 (69f2ccf)".
 
 The finished site is about 1.6 GB, which is more than Vercel lets anybody upload. So CI uploads only the [`hosting`](../../hosting) folder, whose script fetches the commit from this public repository and builds it on Vercel ([ADR-0021](../architectural-decision-record/0021-the-site-is-built-on-vercel.md)).
 
