@@ -1,10 +1,18 @@
 # Noshwick
 
+[![CI](https://github.com/adrianeyre/noshwick/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adrianeyre/noshwick/actions/workflows/ci.yml?query=branch%3Amain)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fnoshwick.adrianeyre.co.uk&label=website&up_message=live&down_message=down)](https://noshwick.adrianeyre.co.uk)
+[![Version](https://img.shields.io/github/package-json/v/adrianeyre/noshwick?filename=apps%2Fweb%2Fpackage.json&label=version)](CHANGELOG.md)
+[![Node](https://img.shields.io/badge/node-%3E%3D26.15.1-339933?logo=node.js&logoColor=white)](package.json)
+[![pnpm](https://img.shields.io/badge/pnpm-%3E%3D12.31-F69220?logo=pnpm&logoColor=white)](package.json)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org)
+[![semantic-release](https://img.shields.io/badge/semantic--release-conventionalcommits-e10079?logo=semantic-release)](https://github.com/semantic-release/semantic-release)
+
 **Steer a hungry hole. Swallow everything.**
 
 A free 3D browser game. Start with litter bins and parcels, grow with every bite, and work up to taxis, barns and skyscrapers. There are eighteen toy-like Worlds, a Daily Challenge, an Endless mode, an Avatar to dress up and a Level maker for Levels of your own. It runs on phones and computers, plays offline, and has no adverts, accounts or trackers.
 
-It will be playable at https://noshwick.adrianeyre.co.uk.
+Play it at https://noshwick.adrianeyre.co.uk.
 
 ![The Map: a picture of the next World with the button that starts its Level, and the Course that it is in](docs/screenshots/map.webp)
 
